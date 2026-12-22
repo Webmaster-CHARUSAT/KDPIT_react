@@ -14,7 +14,7 @@ import {
   faSpinner,
   faTriangleExclamation,
   faDownload,
-  faArrowLeft,
+  faXmark,
   faBookOpen,
 } from "@fortawesome/free-solid-svg-icons";
 import "../styles/components/emagazine.css";
@@ -25,7 +25,7 @@ import "../styles/components/emagazine.css";
 pdfjsLib.GlobalWorkerOptions.workerSrc = `${process.env.PUBLIC_URL}/pdf.worker.min.js`;
 
 // Scale at which PDF pages are rasterized before being handed to the flipbook.
-const RENDER_SCALE = 1.5;
+const RENDER_SCALE = 2.5;
 const DEFAULT_PDF = "/Files/e-magazine/e-magazine-2k25.pdf";
 
 const Page = React.forwardRef(({ image, pageNumber }, ref) => (
@@ -75,10 +75,10 @@ const EMagazineViewer = () => {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const portrait = vw < 700;
-    const availH = Math.max(vh - 280, 300);
-    const availW = vw - 32;
+    const availH = Math.max(vh - 130, 300);
+    const availW = vw - 8;
     const maxPageW = portrait ? availW : availW / 2;
-    const raw = Math.max(Math.min(maxPageW, availH / aspectRatio, 600), 200);
+    const raw = Math.max(Math.min(maxPageW, availH / aspectRatio), 200);
     // Even integer sizes avoid half-pixel seams between pages.
     const width = Math.round(raw / 2) * 2;
     return { width, height: Math.round((width * aspectRatio) / 2) * 2, portrait };
@@ -143,7 +143,7 @@ const EMagazineViewer = () => {
       canvas.width = viewport.width;
       canvas.height = viewport.height;
       await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
-      const blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", 0.85));
+      const blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", 0.92));
       canvas.width = 0;
       canvas.height = 0;
       // Document changed (or page evicted) while rendering.
@@ -218,27 +218,29 @@ const EMagazineViewer = () => {
   // navigate(-1) does nothing when the page was opened directly or in a
   // new tab (no history entry), so fall back to the home page.
   const handleBack = () => {
-    if (location.key !== "default") navigate(-1);
+    if (window.opener) window.close();
+    else if (location.key !== "default") navigate(-1);
     else navigate("/");
   };
 
   return (
     <section className="emag-root">
       <header className="emag-header">
-        <button type="button" onClick={handleBack} className="emag-btn" aria-label="Go back">
-          <FontAwesomeIcon icon={faArrowLeft} />
-          <span>Back</span>
-        </button>
-
         <h1 className="emag-title">
           <FontAwesomeIcon icon={faBookOpen} className="emag-title-icon" />
           {title}
         </h1>
 
-        <a href={src} download className="emag-btn emag-btn-primary" aria-label="Download PDF">
-          <FontAwesomeIcon icon={faDownload} />
-          <span className="emag-btn-label">Download PDF</span>
-        </a>
+        <div className="emag-actions">
+          <a href={src} download className="emag-btn emag-btn-primary" aria-label="Download PDF">
+            <FontAwesomeIcon icon={faDownload} />
+            <span className="emag-btn-label">Download PDF</span>
+          </a>
+          <button type="button" onClick={handleBack} className="emag-btn emag-btn-close" aria-label="Close">
+            <FontAwesomeIcon icon={faXmark} />
+            <span className="emag-btn-label">Close</span>
+          </button>
+        </div>
       </header>
 
       <main className="emag-stage">
