@@ -172,6 +172,24 @@ const Navbar = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // Opens the e-magazine in a popup window sized to the full screen.
+  const openMagazinePopup = (path) => {
+    const w = window.screen.availWidth;
+    const h = window.screen.availHeight;
+    const popup = window.open(
+      path,
+      "emagazine",
+      `popup=yes,width=${w},height=${h},left=0,top=0,resizable=yes,scrollbars=no`
+    );
+    if (popup) {
+      try { popup.moveTo(0, 0); popup.resizeTo(w, h); } catch (e) { /* ignore */ }
+      popup.focus();
+    } else {
+      window.location.href = path; // popup blocked
+    }
+  };
+  const isMagazinePath = (path) => typeof path === "string" && path.startsWith("/e-magazine");
+
   // Navigation
   const handleNavigation = (path, external = false) => {
     setMobileMenuOpen(false);
@@ -180,7 +198,9 @@ const Navbar = () => {
     if (!path || path === "#") {
       return;
     }
-    if (external) {
+    if (isMagazinePath(path)) {
+      openMagazinePopup(path);
+    } else if (external) {
       window.open(path, "_blank", "noopener noreferrer");
     } else if (path.startsWith("/#")) {
       const el = document.getElementById(path.substring(2));
@@ -235,6 +255,13 @@ const Navbar = () => {
             ) : (
               <a
                 href={item.path}
+                onClick={(e) => {
+                  if (isMagazinePath(item.path)) {
+                    e.preventDefault();
+                    setHoverPath([]);
+                    openMagazinePopup(item.path);
+                  }
+                }}
                 target={item.external ? "_blank" : "_self"}
                 rel={item.external ? "noopener noreferrer" : ""}
                 className="w-full flex items-center px-4 py-3 text-gray-700 hover:text-indigo-600 relative"
