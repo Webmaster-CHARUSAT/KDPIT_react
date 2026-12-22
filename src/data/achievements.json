@@ -1,285 +1,737 @@
 {
   "students": [
     {
+      "id": 37,
+      "title": "Prem Jogani, Heet Shah, Dev Bhalodiya & Khushee Sonagra - First Prize (₹10,00,000) at ROBOFEST Gujarat 5.0 (2026)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_8_2m.jpg"
+    },
+    {
+      "id": 38,
+      "title": "Nilay Shah - MSME Grant INR 14.5L for Startup Project BLOX",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_5m.jpg"
+    },
+    {
+      "id": 39,
+      "title": "Brij Vishalkumar Patel - SSIP Grant ₹1,20,000 for AURA AI",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_2m.jpg"
+    },
+    {
+      "id": 40,
+      "title": "Shreeya Paun - Google Student Ambassador & NPTEL OOPS Certified",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_2_2.jpg"
+    },
+    {
+      "id": 41,
+      "title": "Mansi Jogani & Naitik Patel - Interns at SproutSong",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_2_1.jpg"
+    },
+    {
+      "id": 42,
+      "title": "Hirva Vyas - GATE 2026 Qualified (Score 487)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_7_1m.jpg"
+    },
+    {
+      "id": 43,
+      "title": "Gaurang Bharadava - GATE 2026 Qualified (Score 431)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_7_8.jpg"
+    },
+    {
+      "id": 44,
+      "title": "Desai Madhav - GATE 2026 Qualified (Score 427)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_7_2m.jpg"
+    },
+    {
+      "id": 45,
+      "title": "Anshuman Prajapati - GATE 2026 Qualified (Score 415)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_7_3m.jpg"
+    },
+    {
+      "id": 46,
+      "title": "Dev Soni - GATE 2026 Qualified (Score 407)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_7m.jpg"
+    },
+    {
+      "id": 47,
+      "title": "Trushang Patel - GATE 2026 Qualified (Score 404)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_7_4.jpg"
+    },
+    {
+      "id": 48,
+      "title": "Krish Shah - GATE 2026 Qualified (Score 354)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_7_5.jpg"
+    },
+    {
+      "id": 49,
+      "title": "Prajesh Majithiya - GATE 2026 Qualified (Score 351)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_7_7.jpg"
+    },
+    {
+      "id": 50,
+      "title": "Harsh Rohit - GATE 2026 Qualified (Score 245)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_7_6.jpg"
+    },
+    {
+      "id": 51,
+      "title": "Jaydeep Rathod - Research Paper \"Swasthify\" at ICMLAS 2026",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_8m.jpg"
+    },
+    {
+      "id": 52,
+      "title": "Mayank Bisht & Kush Koshti - Research Paper at SSITCON 2025",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_8_1m.jpg"
+    },
+    {
+      "id": 53,
+      "title": "Bhadaliya Manthan & Chaudhary Yugm - Research Paper at SmartCom 2026",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_9m.jpg"
+    },
+    {
+      "id": 54,
+      "title": "Dev Bhalodiya & Ariwala Jaykumar - Research Paper at SmartCom 2026",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_9m_1.jpg"
+    },
+    {
+      "id": 55,
+      "title": "Jaykumar Gohel & Vrijeshkumar Prajapati - Research Paper at SmartCom 2026",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_9m_3.jpg"
+    },
+    {
+      "id": 56,
+      "title": "Kabir Mota & Manav Sapovadiya - Research Paper \"JurisAI\" at ICTCS 2025",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_9m_4.jpg"
+    },
+    {
+      "id": 57,
+      "title": "Henil Mangukiya & Dig Patel - Research Paper at ICTCS 2025",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_9m_5.jpg"
+    },
+    {
+      "id": 58,
+      "title": "Manav Mesia, Harsh Limbasiya & Dhwanil Mandaliya - Research Paper \"EverPure\" at ICTCS 2025",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_9m_6.jpg"
+    },
+    {
+      "id": 59,
+      "title": "Jiya M. Bera & Harsh H. Sobhashana - Research Paper \"Therapix\" at 10th SmartCom",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_9m_7.jpg"
+    },
+    {
+      "id": 60,
+      "title": "Rutvi Arora, Kabir Mota & Madhav Gohel - Research Paper \"IntextIQ\" at 10th SmartCom",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_9m_8.jpg"
+    },
+    {
+      "id": 61,
+      "title": "Margin Ankola - Research Paper \"FontifyAI\" at SmartCom 2026",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_9m_9.jpg"
+    },
+    {
+      "id": 62,
+      "title": "Chandresh Lakhani & Smit Maniya - Research Paper \"AgriConnect\" at SmartCom 2026",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_9m_10.jpg"
+    },
+    {
+      "id": 63,
+      "title": "Harsh Deepak Murjani & Dhruv Ashvinkumar Prajapati - Research Paper \"CloudShield\" at ICHCSC 2025",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_9m_11.jpg"
+    },
+    {
+      "id": 64,
+      "title": "Kirtan Lokadiya, Janak Makadia & Viken Hadvani - Research Paper at ICHCSC",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_9m_12.jpg"
+    },
+    {
+      "id": 65,
+      "title": "Shubham K. Goswami - Research Paper at SmartCom 2026",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_9m_13.jpg"
+    },
+    {
+      "id": 66,
+      "title": "Naitik Patel & Brij Patel - ICTCS 2025 Paper Presentation",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_10m.jpg"
+    },
+    {
+      "id": 67,
+      "title": "Parikshitsinh Matieda, Anmol Dholiya, Parth Mavani & Meet Nakarani - SMARTCOM 2026 Paper Presentation",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_10m_1.jpg"
+    },
+    {
+      "id": 68,
+      "title": "Sneh Shah & Krish Shah - ICICNIS 2025 Paper Presentation",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_10m_2.jpg"
+    },
+    {
+      "id": 69,
+      "title": "Hetvi Patel & Harsh Soni - ICSFT 2026 Paper Presentation",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_10m_3.jpg"
+    },
+    {
+      "id": 70,
+      "title": "Hiteshree Chauhan, Rucha Vyas, Tanvi Ramani, Bhumi Shah & Rudra Dodiya - SMARTCOM 2026 Paper Presentation",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_10m_4.jpg"
+    },
+    {
+      "id": 71,
+      "title": "Hardi Vekariya & Priyanshi Gajiwala - SMARTCOM 2026 Paper Presentation",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_10m_5.jpg"
+    },
+    {
+      "id": 72,
+      "title": "Samarth Chauhan, Vyom Patel & Parshwa Salot - SSIC 2025 Paper Presentation",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/student_10m_6.jpg"
+    },
+    {
+      "id": 73,
+      "title": "Abhi Kakadiya, Heer Ghevariya & Dhruv Vaghasiya - ICTCS 2025 Paper Presentation",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/Student_1_year.jpg"
+    },
+    {
+      "id": 74,
+      "title": "Shreyansh Patel - ICTCS 2025 Paper Presentation",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/Student_1_1_year.jpg"
+    },
+    {
       "id": 1,
       "title": "Achievement by Vachani Zeel",
+      "year": "2024-25",
       "image": "./images/achievements/VACHANI ZEEL_22IT149.webp"
     },
     {
       "id": 2,
       "title": "Achievement by Vyom Pandya",
+      "year": "2024-25",
       "image": "./images/achievements/VYOM_PANDYA.webp"
     },
     {
       "id": 3,
       "title": "NPTEL Toppers Jay Bordab 2024",
+      "year": "2024-25",
       "image": "./images/achievements/NPTEL toppers jay bordab2024.webp"
     },
     {
       "id": 4,
       "title": "NPTEL Toppers Engineering Nov 2024",
+      "year": "2024-25",
       "image": "./images/achievements/NPTEL_TOPPERS_EH_NOV 2024.webp"
     },
     {
       "id": 5,
       "title": "NPTEL Toppers Jan-Mar DAA 2025",
+      "year": "2024-25",
       "image": "./images/achievements/NPTEL_Toppers_JAN_MAR_DAA2025.webp"
     },
     {
       "id": 6,
       "title": "NPTEL Toppers Jul-Sep 2024 DBMS",
+      "year": "2024-25",
       "image": "./images/achievements/NPTEL_TOPPERS_JUL_SEP_2024_DBMS.webp"
     },
     {
       "id": 7,
       "title": "NPTEL Toppers OS Nov 2024 (Batch 1)",
+      "year": "2024-25",
       "image": "./images/achievements/NPTEL_TOPPERS_OS_NOV_2024_1.webp"
     },
     {
       "id": 8,
       "title": "NPTEL Toppers OS Nov 2024 (Batch 2)",
+      "year": "2024-25",
       "image": "./images/achievements/NPTEL_TOPPERS_OS_NOV_2024_2.webp"
     },
     {
       "id": 9,
       "title": "Achievement by Parthik Panchal",
+      "year": "2024-25",
       "image": "./images/achievements/Parthik_Panchal_21IT098.webp"
     },
     {
       "id": 10,
       "title": "Achievement by Rachit Devanshi Yash",
+      "year": "2024-25",
       "image": "./images/achievements/RACHIT_DEVANSHI_YASH.webp"
     },
     {
       "id": 11,
       "title": "Achievement by Rachit Shah",
+      "year": "2024-25",
       "image": "./images/achievements/RACHIT_SHAH.webp"
     },
     {
       "id": 12,
       "title": "Samarth Chauhan Internship",
+      "year": "2024-25",
       "image": "./images/achievements/Samarth Chauhan Internship.webp"
     },
     {
       "id": 13,
       "title": "Achievement by Shruti Tirth",
+      "year": "2024-25",
       "image": "./images/achievements/SHRUTI_TIRTH_PPP.webp"
     },
     {
       "id": 14,
       "title": "Jaitej Bhamra Project",
+      "year": "2024-25",
       "image": "./images/achievements/JAITEJ_BHAMRA PROJECT_21IT180.webp"
     },
     {
       "id": 15,
       "title": "Achievement by Jaitej Krisha",
+      "year": "2024-25",
       "image": "./images/achievements/JAITEJ_KRISHA.webp"
     },
     {
       "id": 16,
       "title": "Jaitej Krisha PPP",
+      "year": "2024-25",
       "image": "./images/achievements/JAITEJ_KRISHA_PPP.webp"
     },
     {
       "id": 17,
       "title": "Jay Anshuman PPP",
+      "year": "2024-25",
       "image": "./images/achievements/JAY_ANSHUMAN_PPP.webp"
     },
     {
       "id": 18,
       "title": "Achievement by Jugal Mehta",
+      "year": "2024-25",
       "image": "./images/achievements/JUGAL_MEHTA_21IT083.webp"
     },
     {
       "id": 19,
       "title": "Achievement by Jugal Mehta Yash Bhadaniya",
+      "year": "2024-25",
       "image": "./images/achievements/JUGAL_MEHTA_YASH_BHADANIYA.webp"
     },
     {
       "id": 20,
       "title": "Khunt Jaimin Internship",
+      "year": "2024-25",
       "image": "./images/achievements/Khunt Jaimin 22it045 Internship.webp"
     },
     {
       "id": 21,
       "title": "Krisha Zalaria Project",
+      "year": "2024-25",
       "image": "./images/achievements/KRISHA ZALARIA PROJECT_21IT178.webp"
     },
     {
       "id": 22,
       "title": "Manav Madhav PPP",
+      "year": "2024-25",
       "image": "./images/achievements/MANAV_MADHAV_PPP.webp"
     },
     {
       "id": 23,
       "title": "NPTEL Toppers DSA Nov 2024 (Batch 1)",
+      "year": "2024-25",
       "image": "./images/achievements/NPTEL TOPPERS DSA_NOV 2024_1.webp"
     },
     {
       "id": 24,
       "title": "NPTEL Toppers DSA Nov 2024 (Batch 2)",
+      "year": "2024-25",
       "image": "./images/achievements/NPTEL TOPPERS DSA_NOV 2024_2.webp"
     },
     {
       "id": 25,
       "title": "Anant PPP",
+      "year": "2024-25",
       "image": "./images/achievements/ANANT_PPP.webp"
     },
     {
       "id": 26,
       "title": "Ankit PPP",
+      "year": "2024-25",
       "image": "./images/achievements/ANKIT_PPP.webp"
     },
     {
       "id": 27,
       "title": "Anshuman Prajapati GATE",
+      "year": "2024-25",
       "image": "./images/achievements/Anshuman_Prajapati_22IT003_GATE.webp"
     },
     {
       "id": 28,
       "title": "Unique Achievement 1",
+      "year": "2024-25",
       "image": "./images/achievements/dd300bbb-37f7-45e5-a3d1-48c20fb91863.webp"
     },
     {
       "id": 29,
       "title": "Achievement by Dhvani Patel",
+      "year": "2024-25",
       "image": "./images/achievements/Dhvani Patel_21IT108.webp"
     },
     {
       "id": 30,
       "title": "Unique Achievement 2",
+      "year": "2024-25",
       "image": "./images/achievements/f3148567-5c62-40d8-bb31-5fa575351251.webp"
     },
     {
       "id": 31,
       "title": "Achievement by Harshvardhan Goplani",
+      "year": "2024-25",
       "image": "./images/achievements/Harshvardhan_Goplani_21IT041.webp"
     },
     {
       "id": 32,
       "title": "ICT4SD HNY",
+      "year": "2024-25",
       "image": "./images/achievements/ICT4SD_HNY.webp"
     },
     {
       "id": 33,
       "title": "ICT4SD Madhav Ajwalia",
+      "year": "2024-25",
       "image": "./images/achievements/ICT4SD_Madhav_Ajwalia.webp"
     },
     {
       "id": 34,
       "title": "ICT4SD Purvi Prajapati",
+      "year": "2024-25",
       "image": "./images/achievements/ICT4SD_Purvi_Prajapati.webp"
     },
     {
       "id": 35,
       "title": "ISBM AKP 2024",
+      "year": "2024-25",
       "image": "./images/achievements/ISBM_AKP_21it144_2024.webp"
     },
     {
       "id": 36,
       "title": "Achievement by Jaitej",
+      "year": "2024-25",
       "image": "./images/achievements/JAITEJ.webp"
     }
   ],
   "faculty": [
     {
+      "id": 121,
+      "title": "Dr. Priteshkumar Prajapati - Gemini Certified Faculty (Google for Education)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/faculty_5days.jpg"
+    },
+    {
+      "id": 122,
+      "title": "Dr. Priteshkumar Prajapati - Gemini Certified Educator (Google for Education)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/faculty_5days_1.jpg"
+    },
+    {
+      "id": 123,
+      "title": "Dr. Priteshkumar Prajapati - Session Chair at IEEE CEEE 2026",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/faculty_6days.jpg"
+    },
+    {
+      "id": 124,
+      "title": "Dr. Priteshkumar Prajapati - NPTEL Certified in Cyber Security and Privacy (Elite + Silver)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/faculty_6_1days.jpg"
+    },
+    {
+      "id": 125,
+      "title": "Dr. Priteshkumar Prajapati - Session Chair at ICMIP 2026 & CSP 2026",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/faculty_2.jpg"
+    },
+    {
+      "id": 126,
+      "title": "Dr. Aneri Pandya - Research Paper Presentation at ISBM 2026",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/faculty_2_1.jpg"
+    },
+    {
+      "id": 127,
+      "title": "Dr. Priteshkumar Prajapati - Session Chair at ISBM 2026",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/facullty_2_2.jpg"
+    },
+    {
+      "id": 128,
+      "title": "Bimal Harivadan Patel - NPTEL Certified (Elite) in Demystifying Networking",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/faculty_2_2.jpg"
+    },
+    {
+      "id": 129,
+      "title": "Rajnik Katriya - NPTEL Certified in Privacy Enabling Techniques",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/faculty_2_3.jpg"
+    },
+    {
+      "id": 130,
+      "title": "Mikin Patel - NPTEL Certified in Software Engineering",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/faculty_2_4.jpg"
+    },
+    {
+      "id": 131,
+      "title": "Dr. Aneri Pandya - NPTEL Certified (Elite + Silver) in Introduction to Internet of Things",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/faculty_2w.jpg"
+    },
+    {
+      "id": 132,
+      "title": "Dr. Priteshkumar Prajapati - Google Cloud Certified Associate Cloud Engineer",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/faculty_3.jpg"
+    },
+    {
+      "id": 133,
+      "title": "Dr. Priteshkumar Prajapati - Reviewer for Scientific Reports & Journal of Engineering Research",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/faculty_3_1.jpg"
+    },
+    {
+      "id": 134,
+      "title": "Dr. Priteshkumar Prajapati - Session Chair at CSP 2026",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/faculty_3_2.jpg"
+    },
+    {
+      "id": 135,
+      "title": "Dr. Purvi Prajapati - NPTEL Certified in Java Programming (Elite Top 2%)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/faculty_3w.jpg"
+    },
+    {
+      "id": 136,
+      "title": "Madhav Ajwalia - NPTEL Certified in Cyber Security and Privacy (Elite + Gold Top 5%)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/faculty_3w_1.jpg"
+    },
+    {
+      "id": 137,
+      "title": "Madhav Ajwalia - NPTEL Certified in Ethical Hacking (Elite + Silver)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/faculty_3w_2.jpg"
+    },
+    {
+      "id": 138,
+      "title": "Prof. Dhaval Patel - NPTEL 2026 Elite in The Joy of Computing Using Python",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/faculty_5m.jpg"
+    },
+    {
+      "id": 139,
+      "title": "Prof. Mikin Patel - NPTEL 2026 Elite in Deep Learning",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/faculty_5_1m.jpg"
+    },
+    {
+      "id": 140,
+      "title": "Dr. Priyanka Patel - Session Chair at AIR 2026 (2nd International Conference on AI and Robotics)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/faculty_5_2m.jpg"
+    },
+    {
+      "id": 141,
+      "title": "Dr. Purvi Prajapati - NPTEL Top 1% in Fundamental Algorithms: Design and Analysis",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/faculty_7m.jpg"
+    },
+    {
+      "id": 142,
+      "title": "Dr. Bimal Patel - Session Chair at ICTIS 2026 (Bangkok, Thailand)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/faculty_8m.jpg"
+    },
+    {
+      "id": 143,
+      "title": "Dr. Priyanka Patel - SWAYAM Certified in Introduction to C Programming (78.8%)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/Faculty_9m.jpg"
+    },
+    {
+      "id": 144,
+      "title": "Dr. Bimal Patel - Session Chair at ICTCS 2025 (Jaipur, India)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/faculty_9_1m.jpg"
+    },
+    {
+      "id": 145,
+      "title": "Dr. Aneri Pandya - Session Chair at MCT4SD 2025",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/Faculty_10m.jpg"
+    },
+    {
+      "id": 146,
+      "title": "Dr. Priteshkumar Prajapati - Session Chair at ICTCS 2025",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/Faculty_10_1m.jpg"
+    },
+    {
+      "id": 147,
+      "title": "Dr. Priteshkumar Prajapati - BelkaGPT: Effective Artificial Intelligence in DFIR (Belkasoft)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/Faculty_1_2_year.jpg"
+    },
+    {
+      "id": 148,
+      "title": "Dr. Priteshkumar Prajapati - Certified Cloud Security Engineer (EC-Council CCSE)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/faculty/Faculty_1_3year.jpg"
+    },
+    {
       "id": 101,
       "title": "Achievement by Dr Priteshkumar Prajapati",
+      "year": "2024-25",
       "image": "./images/achievements/FacultyAchievements/fa1.webp"
     },
     {
       "id": 102,
       "title": "Paper presentation by Rajnik Katriya",
+      "year": "2024-25",
       "image": "./images/achievements/FacultyAchievements/fa2.webp"
     },
     {
       "id": 103,
       "title": "Achievement by Dr Aneri Pandya for being session chair at 10th ICTCS",
+      "year": "2024-25",
       "image": "./images/achievements/FacultyAchievements/fa3.webp"
     },
     {
       "id": 104,
       "title": "Achievement by Dr Priteshkumar Prajapati for being session chair at 10th ICTCS",
+      "year": "2024-25",
       "image": "./images/achievements/FacultyAchievements/fa4.webp"
     },
     {
       "id": 105,
       "title": "NPTEL Elite certificate",
+      "year": "2024-25",
       "image": "./images/achievements/FacultyAchievements/fa5.webp"
     },
     {
       "id": 106,
       "title": "Certified Network Defender certification by Dr Priteshkumar Prajapati",
+      "year": "2024-25",
       "image": "./images/achievements/FacultyAchievements/fa6.webp"
     },
     {
       "id": 107,
       "title": "Red Hat Certified System Administration certification by Dr Priyanka Patel",
+      "year": "2024-25",
       "image": "./images/achievements/FacultyAchievements/fa7.webp"
     },
     {
       "id": 108,
       "title": "NPTEL Certification by Dr Aneri Pandya",
+      "year": "2024-25",
       "image": "./images/achievements/FacultyAchievements/fa8.webp"
     },
     {
       "id": 109,
       "title": "NPTEL Elite + silver top 5% certificate",
+      "year": "2024-25",
       "image": "./images/achievements/FacultyAchievements/fa9.webp"
     },
     {
       "id": 110,
       "title": "NPTEL Elite + silver certificate",
+      "year": "2024-25",
       "image": "./images/achievements/FacultyAchievements/fa10.webp"
     },
     {
       "id": 111,
       "title": "NPTEL top 5%",
+      "year": "2024-25",
       "image": "./images/achievements/FacultyAchievements/fa11.webp"
     },
     {
       "id": 112,
       "title": "NPTEL Certification by Dr Purvi Prajapati",
+      "year": "2024-25",
       "image": "./images/achievements/FacultyAchievements/fa12.webp"
     },
     {
       "id": 113,
       "title": "Achievement by Dr Aneri Pandya for being session chair ICTIS 2025",
+      "year": "2024-25",
       "image": "./images/achievements/FacultyAchievements/fa13.webp"
     },
     {
       "id": 114,
       "title": "Achievement by Dr Priteshkumar Prajapati for being session chair ICTIS 2025",
+      "year": "2024-25",
       "image": "./images/achievements/FacultyAchievements/fa14.webp"
     },
     {
       "id": 115,
       "title": "Paper presentation by Mr Madhav Ajwalia and Dr Parth Shah",
+      "year": "2024-25",
       "image": "./images/achievements/FacultyAchievements/fa15.webp"
     },
     {
       "id": 116,
       "title": "Paper publication by Dr Bimal Patel, Mr Ravi Patel, Mr Jalpesh Vasa, Dr Martin Parmar, Mr Krunal Maheriya",
+      "year": "2024-25",
       "image": "./images/achievements/FacultyAchievements/fa16.webp"
     },
     {
       "id": 117,
       "title": "Paper publication by Dr Bimal Patel, Mr Ravi Patel, Mr Jalpesh Vasa, Mr Mikin Patel",
+      "year": "2024-25",
       "image": "./images/achievements/FacultyAchievements/fa17.webp"
     },
     {
       "id": 118,
       "title": "Completion of PhD by Dr Pritesh Prajapati",
+      "year": "2024-25",
       "image": "./images/achievements/FacultyAchievements/fa18.webp"
     },
     {
       "id": 119,
       "title": "NPTEL Certification by Nishat Shaikh",
+      "year": "2024-25",
       "image": "./images/achievements/FacultyAchievements/fa19.webp"
     },
     {
       "id": 120,
       "title": "NPTEL Certification by Rajnik Katriya",
+      "year": "2024-25",
       "image": "./images/achievements/FacultyAchievements/fa20.webp"
     }
   ]

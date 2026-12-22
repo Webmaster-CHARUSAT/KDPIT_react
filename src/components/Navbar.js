@@ -31,6 +31,7 @@ const menuStructure = {
   labEquipments: {
     label: "Lab Equipments",
     path: "#",
+    disabled: true,
   },
   studentCorner: {
     label: "Student Corner",
@@ -39,7 +40,7 @@ const menuStructure = {
     submenu: {
       academicCalendar: {
         label: "Academic Calendar",
-        path: "/Files/3rd%205th%207th%20Sem_ODD%20SEM%20Academic%20Calendar%202026-27%20%28June%20-%20Dec%29.pdf",
+        path: "/Files/Academic_Calendar_2026-27_EVEN_Sem.pdf",
         external: true,
       },
       btechBooklet: {
@@ -153,8 +154,10 @@ const Navbar = () => {
     return items;
   };
   const allMenuItems = flattenMenuForSearch(menuStructure);
-  const searchResults = allMenuItems.filter((item) =>
-    item.label.toLowerCase().includes(searchQuery.toLowerCase()),
+  const searchResults = allMenuItems.filter(
+    (item) =>
+      !item.disabled &&
+      item.label.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   // Scroll effect
@@ -377,11 +380,22 @@ const Navbar = () => {
                     </>
                   ) : (
                     <button
-                      onClick={() => handleNavigation(item.path, item.external)}
+                      type="button"
+                      disabled={Boolean(item.disabled)}
+                      aria-disabled={item.disabled || undefined}
+                      onClick={
+                        item.disabled
+                          ? undefined
+                          : () => handleNavigation(item.path, item.external)
+                      }
                       className={`px-4 py-2 rounded-md font-medium transition-all duration-200 ${
-                        scrolled
-                          ? "text-gray-700 hover:text-indigo-600 hover:bg-indigo-50"
-                          : "text-white hover:text-indigo-300 hover:bg-white/10"
+                        item.disabled
+                          ? scrolled
+                            ? "text-gray-700 cursor-default"
+                            : "text-white cursor-default"
+                          : scrolled
+                            ? "text-gray-700 hover:text-indigo-600 hover:bg-indigo-50"
+                            : "text-white hover:text-indigo-300 hover:bg-white/10"
                       }`}
                     >
                       {item.label}
@@ -531,10 +545,19 @@ const Navbar = () => {
                         </>
                       ) : (
                         <button
-                          onClick={() =>
-                            handleNavigation(item.path, item.external)
+                          type="button"
+                          disabled={Boolean(item.disabled)}
+                          aria-disabled={item.disabled || undefined}
+                          onClick={
+                            item.disabled
+                              ? undefined
+                              : () => handleNavigation(item.path, item.external)
                           }
-                          className="w-full text-left px-4 py-3 hover:bg-gray-50 text-gray-700 hover:text-indigo-600 transition-colors"
+                          className={`w-full text-left px-4 py-3 transition-colors ${
+                            item.disabled
+                              ? "text-gray-400 cursor-default"
+                              : "hover:bg-gray-50 text-gray-700 hover:text-indigo-600"
+                          }`}
                         >
                           <span className="font-medium">{item.label}</span>
                         </button>

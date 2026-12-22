@@ -42,7 +42,7 @@ const Footer = () => {
         <Container>
           <Row className="justify-content-between">
             {/* Column 1: Contact Information */}
-            <Col lg={4} md={6} className="mb-8 mb-lg-0">
+            <Col lg={6} md={6} className="mb-8 md:mb-0">
               <div className="mb-4">
                 <img
                   src="/images/logo.webp"
@@ -144,7 +144,7 @@ const Footer = () => {
             </Col>
 
             {/* Column 2: Student Resources */}
-            <Col lg={4} md={6} className="mb-8 mb-lg-0">
+            <Col lg={5} md={6}>
               <h3 className="text-xl font-bold mb-4 pb-2 relative">
                 Student Resources
                 <span className="absolute left-0 bottom-0 w-16 h-1 bg-green-500 rounded-full"></span>
@@ -238,38 +238,6 @@ const Footer = () => {
               </ul>
             </Col>
 
-            {/* Column 3: Developed By */}
-            <Col lg={4} md={12}>
-              <h3 className="text-xl font-bold mb-4 pb-2 relative">
-                Developed By
-                <span className="absolute left-0 bottom-0 w-16 h-1 bg-green-500 rounded-full"></span>
-              </h3>
-
-              <div className="mt-5 flex flex-col items-center">
-                <div className="mb-4 w-36 h-36 rounded-full overflow-hidden border-2 border-green-500">
-                  <img
-                    src="images/kabir.jpg"
-                    alt="Lead Developer"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <h4 className="text-green-400 font-medium text-xl">
-                  Kabir Mota
-                </h4>
-                <p className="text-gray-400 ">Lead Developer</p>
-
-                {/* LinkedIn Link */}
-                <a
-                  href="https://www.linkedin.com/in/kabir-mota"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className=" w-9 h-9 bg-gray-800 hover:bg-green-500 text-white rounded-full flex items-center justify-center transition-all duration-300 hover:-translate-y-1"
-                  aria-label="LinkedIn Profile"
-                >
-                  <FontAwesomeIcon icon={faLinkedinIn} />
-                </a>
-              </div>
-            </Col>
           </Row>
         </Container>
       </div>
