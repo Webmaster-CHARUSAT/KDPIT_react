@@ -4,9 +4,41 @@ import { motion, AnimatePresence } from "framer-motion";
 
 // ----- Menu Structure -----
 const menuStructure = {
-  academics: {
-    label: "Academics",
-    path: "/#academics",
+  labEquipments: {
+    label: "Lab Equipments",
+    path: "#",
+    disabled: true,
+  },
+  eMagazine: {
+    label: "E-Magazine",
+    path: "/#e-magazine",
+    submenu: {
+      eMagazine2025: {
+        label: "E-Magazine 2025",
+        path: "/e-magazine?src=/Files/e-magazine/e-magazine-2k25.pdf&title=E-Magazine%202025",
+        external: true,
+      },
+      eMagazine2024: {
+        label: "E-Magazine 2024",
+        path: "/e-magazine?src=/Files/e-magazine/e-magazine-2k24.pdf&title=E-Magazine%202024",
+        external: true,
+      },
+      eMagazine2023: {
+        label: "E-Magazine 2023",
+        path: "/e-magazine?src=/Files/e-magazine/e-magazine-2k23.pdf&title=E-Magazine%202023",
+        external: true,
+      },
+      eMagazine2022: {
+        label: "E-Magazine 2022",
+        path: "/e-magazine?src=/Files/e-magazine/e-magazine-2k22.pdf&title=E-Magazine%202022",
+        external: true,
+      },
+    },
+  },
+  studentCorner: {
+    label: "Student Corner",
+    path: "https://drive.google.com/file/d/1R43bm9OBMy74JAz8SMx_-T4RMSyDhD0R/view?usp=drive_link",
+    external: true,
     submenu: {
       practicalList: {
         label: "Practical List",
@@ -26,18 +58,6 @@ const menuStructure = {
         path: "/drive?folderId=115HPgIpmlYlx29mFq3Bk6RyooQCljoyl&heading=SYLLABUS",
         external: true,
       },
-    },
-  },
-  labEquipments: {
-    label: "Lab Equipments",
-    path: "#",
-    disabled: true,
-  },
-  studentCorner: {
-    label: "Student Corner",
-    path: "https://drive.google.com/file/d/1R43bm9OBMy74JAz8SMx_-T4RMSyDhD0R/view?usp=drive_link",
-    external: true,
-    submenu: {
       academicCalendar: {
         label: "Academic Calendar",
         path: "/Files/Academic_Calendar_2026-27_EVEN_Sem.pdf",
@@ -82,32 +102,6 @@ const menuStructure = {
         label: "Old Question Paper",
         path: "https://drive.google.com/drive/folders/1aYBRcmhJJXvYBq8ojPKlc5AVUqZa6Cpi",
         external: true,
-      },
-      eMagazine: {
-        label: "E-Magazine",
-        path: "/#e-magazine",
-        submenu: {
-          eMagazine2025: {
-            label: "E-Magazine 2025",
-            path: "https://charusat.edu.in/cspit/it/e-magazine/2k25/",
-            external: true,
-          },
-          eMagazine2024: {
-            label: "E-Magazine 2024",
-            path: "https://charusat.edu.in/cspit/it/e-magazine/2k24/",
-            external: true,
-          },
-          eMagazine2023: {
-            label: "E-Magazine 2023",
-            path: "https://charusat.edu.in/cspit/it/e-magazine/2k23/",
-            external: true,
-          },
-          eMagazine2022: {
-            label: "E-Magazine 2022",
-            path: "https://charusat.edu.in/cspit/it/e-magazine/2k22/",
-            external: true,
-          },
-        },
       },
       // researchLabs: {
       //   label: "Research Labs",
