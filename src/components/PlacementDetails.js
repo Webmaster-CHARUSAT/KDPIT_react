@@ -91,6 +91,8 @@ const placementData = [
   },
 ];
 
+const yearLabel = (year) => (year === "2026-27" ? `${year}*` : year);
+
 const chartData = placementData.slice(0, 5).reverse();
 const highestPackage = Math.max(...chartData.map((item) => item.maximum));
 
@@ -158,7 +160,7 @@ const PlacementDetails = () => (
                   className={index % 2 ? "bg-gray-50" : "bg-white"}
                 >
                   <td className="px-5 py-4 font-semibold text-gray-900">
-                    {item.year}
+                    {yearLabel(item.year)}
                   </td>
                   <td className="px-5 py-4">{item.interested}</td>
                   <td className="px-5 py-4">{formatNumber(item.offers)}%</td>
@@ -172,6 +174,9 @@ const PlacementDetails = () => (
             </tbody>
           </table>
         </div>
+        <p className="px-6 py-4 text-sm text-gray-500 border-t border-gray-100">
+          * 2026-27: data till date, as placement drives are still continuing.
+        </p>
       </div>
 
       <div className="bg-white rounded-2xl shadow-md p-6 md:p-8">
@@ -188,10 +193,10 @@ const PlacementDetails = () => (
           {chartData.map((item) => (
             <div
               key={item.year}
-              className="grid grid-cols-[70px_1fr_70px] items-center gap-3"
+              className="grid grid-cols-[80px_1fr_70px] items-center gap-3"
             >
               <span className="text-sm font-semibold text-gray-700">
-                {item.year}
+                {yearLabel(item.year)}
               </span>
               <div className="h-8 bg-gray-100 rounded-full overflow-hidden">
                 <div
