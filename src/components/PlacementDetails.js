@@ -2,56 +2,78 @@ import React from "react";
 
 const placementData = [
   {
-    year: "2024-25",
-    interested: 106,
-    offers: 81,
-    students: 81,
-    minimum: 1.5,
-    average: 5.7,
+    year: "2026-27",
+    interested: 122,
+    offers: 60,
+    students: 60,
+    minimum: 2,
+    average: 5.76,
+    maximum: 9.09,
+    companies: null,
+    median: null,
+  },
+  {
+    year: "2025-26",
+    interested: 123,
+    offers: 83,
+    students: 83,
+    minimum: 3,
+    average: 5.1,
     maximum: 12,
+    companies: null,
+    median: null,
+  },
+  {
+    year: "2024-25",
+    interested: 120,
+    offers: 88,
+    students: 88,
+    minimum: 1.92,
+    average: 4.5,
+    maximum: 11,
     companies: 57,
     median: null,
   },
   {
     year: "2023-24",
-    interested: 77,
-    offers: 95,
-    students: 99,
-    minimum: 2.5,
-    average: 4.7,
-    maximum: 6.5,
+    interested: 93,
+    offers: 93,
+    students: 89,
+    minimum: 1.92,
+    average: 4,
+    maximum: 12,
     companies: 83,
     median: null,
   },
   {
     year: "2022-23",
-    interested: 78,
-    offers: 106,
-    students: 99,
-    minimum: 1.8,
-    average: 5.9,
-    maximum: 23,
+    interested: 99,
+    offers: 85,
+    students: 85,
+    minimum: 0.96,
+    average: 4.9,
+    maximum: 10,
     companies: 65,
     median: null,
   },
   {
     year: "2021-22",
     interested: 70,
-    offers: 102.86,
+    offers: 70,
     students: 100,
     minimum: 1.44,
-    average: 4.76,
+    average: 4.65,
     maximum: 18,
     companies: 34,
     median: null,
   },
   {
     year: "2020-21",
-    interested: 60,
-    offers: 116.67,
-    students: 100,
+    interested: 57,
+    offers: 57,
+    students: 105,
     minimum: 1.2,
-    average: 4.17,
+    average: 4.24,
     maximum: 14.5,
     companies: 27,
     median: null,
@@ -59,10 +81,10 @@ const placementData = [
   {
     year: "2019-20",
     interested: 51,
-    offers: 123.53,
-    students: 101.96,
+    offers: 51,
+    students: 102,
     minimum: 2.4,
-    average: 3.87,
+    average: 3.83,
     maximum: 7,
     companies: 36,
     median: null,
@@ -85,7 +107,7 @@ const PlacementDetails = () => (
           Placement Details
         </h2>
         <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-          Placement performance and package details across the last six academic
+          Placement performance and package details across the last eight academic
           years
         </p>
         <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto mt-4 rounded-full" />
@@ -93,10 +115,10 @@ const PlacementDetails = () => (
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
         {[
-          ["106", "Interested Students", "2024-25"],
-          ["81%", "Placement Offers", "2024-25"],
-          ["5.7 LPA", "Average Package", "2024-25"],
-          ["12 LPA", "Maximum Package", "2024-25"],
+          ["123", "Interested Students", "2025-26"],
+          ["83%", "Placement Offers", "2025-26"],
+          ["5.1 LPA", "Average Package", "2025-26"],
+          ["12 LPA", "Maximum Package", "2025-26"],
         ].map(([value, label, year]) => (
           <div
             key={label}
@@ -144,7 +166,7 @@ const PlacementDetails = () => (
                   <td className="px-5 py-4">{formatNumber(item.minimum)}</td>
                   <td className="px-5 py-4">{formatNumber(item.average)}</td>
                   <td className="px-5 py-4">{formatNumber(item.maximum)}</td>
-                  <td className="px-5 py-4">{item.companies}</td>
+                  <td className="px-5 py-4">{item.companies ?? "—"}</td>
                 </tr>
               ))}
             </tbody>
