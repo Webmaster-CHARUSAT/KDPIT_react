@@ -93,7 +93,7 @@ const placementData = [
 
 const yearLabel = (year) => (year === "2026-27" ? `${year}*` : year);
 
-const chartData = placementData.slice(0, 5).reverse();
+const chartData = placementData.slice(0, 5);
 const highestPackage = Math.max(...chartData.map((item) => item.maximum));
 
 const formatNumber = (value) =>
