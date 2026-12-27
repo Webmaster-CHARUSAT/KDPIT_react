@@ -312,11 +312,11 @@ const Certifications = () => {
               href={cert.officialLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="group bg-white rounded-2xl border border-gray-200 shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:bg-indigo-50/40 hover:border-indigo-200 flex flex-col overflow-hidden"
+              className="group bg-white rounded-2xl border border-gray-200 shadow-md transition-colors duration-300 hover:border-indigo-200 flex flex-col overflow-hidden"
               aria-label={`Learn more about ${cert.name}`}
             >
               {/* Card Header with Logo */}
-              <div className="flex items-center justify-center p-4 bg-gray-50 border-b border-gray-100 max-h-[200px]">
+              <div className="flex items-center justify-center p-4 bg-gray-50 border-b border-gray-100 max-h-[200px] overflow-hidden">
                 <img
                   src={cert.logo}
                   alt={cert.provider}
