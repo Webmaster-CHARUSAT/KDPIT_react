@@ -157,9 +157,9 @@ const Recruiters = () => {
   // ];
 
   const MarqueeRow = ({ recruiters, direction }) => (
-    <div className="relative overflow-hidden py-4">
+    <div className="relative overflow-hidden py-3 sm:py-4">
       <div
-        className={`flex gap-8 animate-marquee`}
+        className={`flex gap-4 sm:gap-8 animate-marquee`}
         style={{
           animationDirection: direction === "right" ? "normal" : "reverse",
           animationDuration: "20s", // slower + smoother
@@ -168,12 +168,12 @@ const Recruiters = () => {
         {[...recruiters, ...recruiters].map((recruiter, i) => (
           <div
             key={`${recruiter.id}-${i}`}
-            className="flex-shrink-0 w-44 h-30 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center p-4 group hover:scale-110"
+            className="flex-shrink-0 w-32 sm:w-44 h-24 sm:h-28 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center p-3 sm:p-4 group hover:scale-110"
           >
             <img
               src={recruiter.logo}
               alt={recruiter.name}
-              className="max-w-full max-h-20 object-contain filter grayscale group-hover:grayscale-0  group-hover:scale-110 transition-all duration-300"
+              className="max-w-full max-h-14 sm:max-h-20 object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-300"
               draggable="false"
             />
           </div>
@@ -183,14 +183,14 @@ const Recruiters = () => {
   );
 
   return (
-    <section className="bg-white/70 py-20 overflow-hidden">
-      <div className="container mx-auto px-6">
+    <section className="bg-white/70 py-14 md:py-20 overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="text-center mb-4">
-          <h2 className="text-4xl font-extrabold text-gray-900 mb-2">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-2">
             Major Recruiters
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
             Our students are placed in top companies across the globe
           </p>
           <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto mt-2 rounded-full"></div>
