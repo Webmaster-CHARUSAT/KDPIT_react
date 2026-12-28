@@ -1,11 +1,15 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 
 // ---------------- Alumni Section to showcase alumni achievements and stories -----------------
 
 const Alumni = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(true);
+  const [isHovered, setIsHovered] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(() =>
+    typeof window !== 'undefined' && window.innerWidth < 640 ? 2 : 4
+  );
+  const isJumpingRef = useRef(false);
 
   const alumni = [
     {
@@ -109,34 +113,79 @@ const Alumni = () => {
     }
   ];
 
-  const itemsPerSlide = 12;
-  const totalSlides = Math.ceil(alumni.length / itemsPerSlide);
+  const totalAlumni = alumni.length;
+  const extendedAlumni = [...alumni, ...alumni.slice(0, visibleCount)];
 
   useEffect(() => {
-    let interval;
-    if (isAutoPlaying) {
-      interval = setInterval(() => {
-        setCurrentSlide((prev) => (prev + 1) % totalSlides);
-      }, 5000); // Change slide every 5 seconds
+    const updateVisibleCount = () => {
+      setVisibleCount(window.innerWidth < 640 ? 2 : 4);
+    };
+    updateVisibleCount();
+    window.addEventListener('resize', updateVisibleCount);
+    return () => window.removeEventListener('resize', updateVisibleCount);
+  }, []);
+
+  useEffect(() => {
+    if (currentIndex < totalAlumni) return;
+    const resetTimer = setTimeout(() => {
+      setIsAnimating(false);
+      setCurrentIndex(0);
+    }, 550);
+    return () => clearTimeout(resetTimer);
+  }, [currentIndex, totalAlumni]);
+
+  const handleNextSlide = useCallback(() => {
+    if (isJumpingRef.current) return;
+    setIsAnimating(true);
+    setCurrentIndex((prev) => {
+      if (prev >= totalAlumni) {
+        return prev;
+      }
+      return prev + 1;
+    });
+  }, [totalAlumni]);
+
+  const handlePrevSlide = useCallback(() => {
+    if (isJumpingRef.current) return;
+    if (currentIndex === 0) {
+      isJumpingRef.current = true;
+      setIsAnimating(false);
+      setCurrentIndex(totalAlumni);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setIsAnimating(true);
+          setCurrentIndex(totalAlumni - 1);
+          isJumpingRef.current = false;
+        });
+      });
+      return;
     }
+    setIsAnimating(true);
+    setCurrentIndex((prev) => prev - 1);
+  }, [currentIndex, totalAlumni]);
+
+  const handleTrackTransitionEnd = (e) => {
+    if (e.target !== e.currentTarget || e.propertyName !== 'transform') return;
+    if (currentIndex >= totalAlumni) {
+      setIsAnimating(false);
+      setCurrentIndex(0);
+    }
+  };
+
+  useEffect(() => {
+    if (isHovered) return;
+    const interval = setInterval(() => {
+      handleNextSlide();
+    }, 3000);
     return () => clearInterval(interval);
-  }, [isAutoPlaying, totalSlides]);
-
-  const handlePrevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
-  };
-
-  const handleNextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % totalSlides);
-  };
+  }, [isHovered, handleNextSlide]);
 
   const handleSlideClick = (index) => {
-    setCurrentSlide(index);
+    setIsAnimating(true);
+    setCurrentIndex(index);
   };
 
-  const toggleAutoPlay = () => {
-    setIsAutoPlaying(!isAutoPlaying);
-  };
+  const activeDotIndex = currentIndex % totalAlumni;
 
   return (
     <section id="alumni" className="py-20 bg-white/70">
@@ -147,68 +196,65 @@ const Alumni = () => {
           <p className="text-gray-600 max-w-2xl mx-auto">Our graduates have gone on to achieve remarkable success in their careers</p>
         </div>
 
-        <div className="relative overflow-hidden">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentSlide}
-              initial={{ opacity: 0, x: 1000 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -1000 }}
-              transition={{ duration: 0.5 }}
-              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8"
+        <div
+          className="relative"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+        >
+          <div className="overflow-hidden">
+            <div
+              onTransitionEnd={handleTrackTransitionEnd}
+              className="flex"
+              style={{
+                transform: `translateX(-${currentIndex * (100 / visibleCount)}%)`,
+                transition: isAnimating ? 'transform 500ms ease-in-out' : 'none',
+              }}
             >
-              {alumni
-                .slice(currentSlide * itemsPerSlide, (currentSlide + 1) * itemsPerSlide)
-                .map((alum, index) => (
-                  <motion.div
-                    key={alum.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    className="flex flex-col items-center text-center group"
-                  >
-                    <div className="relative mb-4">
-                      <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-white shadow-lg group-hover:scale-105 transition-transform duration-300">
-                        <img
-                          src={alum.image}
-                          alt={alum.name}
-                          className="w-full h-full object-cover"
-                          onError={(e) => {
-                            e.target.onerror = null;
-                            e.target.src = `https://ui-avatars.com/api/?name=${alum.name}&background=6366f1&color=fff&size=128`;
-                          }}
-                        />
-                      </div>
-                      <a
-                        href={alum.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="absolute bottom-0 right-0 bg-white rounded-full p-2 shadow-md hover:bg-indigo-50 transition-colors duration-300"
-                      >
-                        <svg className="w-4 h-4 text-indigo-600" fill="currentColor" viewBox="0 0 24 24">
-                          <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                        </svg>
-                      </a>
+              {extendedAlumni.map((alum, index) => (
+                <div
+                  key={`${alum.id}-${index}`}
+                  style={{ width: `${100 / visibleCount}%` }}
+                  className="flex-shrink-0 px-3 md:px-4 flex flex-col items-center text-center group"
+                >
+                  <div className="relative mb-4">
+                    <div className="w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-white shadow-lg group-hover:scale-105 transition-transform duration-300">
+                      <img
+                        src={alum.image}
+                        alt={alum.name}
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = `https://ui-avatars.com/api/?name=${alum.name}&background=6366f1&color=fff&size=128`;
+                        }}
+                      />
                     </div>
-                    <h3 className="text-sm font-semibold text-gray-800 mb-1">{alum.name}</h3>
-                    {alum.logo && (
+                    <a
+                      href={alum.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="absolute bottom-0 right-0 bg-white rounded-full p-2 shadow-md hover:bg-indigo-50 transition-colors duration-300"
+                    >
+                      <svg className="w-4 h-4 text-indigo-600" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                      </svg>
+                    </a>
+                  </div>
+                  <h3 className="text-sm font-semibold text-gray-800 mb-1">{alum.name}</h3>
+                  {alum.logo && (
                     <img
                       src={alum.logo}
                       alt={`${alum.company} logo`}
-                      className=" w-20 h-10 object-contain opacity-80 group-hover:opacity-100 transition duration-300"
+                      className="w-20 h-10 object-contain opacity-80 group-hover:opacity-100 transition duration-300"
                       onError={(e) => {
                         e.target.style.display = 'none';
                       }}
                     />
-                    )}
-                    <p className="text-xs text-indigo-600 mb-1">{alum.position}</p>
-                    {/* <p className="text-xs text-gray-500">{alum.company}</p> */}
-                    
-
-                  </motion.div>
-                ))}
-            </motion.div>
-          </AnimatePresence>
+                  )}
+                  <p className="text-xs text-indigo-600 mb-1">{alum.position}</p>
+                </div>
+              ))}
+            </div>
+          </div>
 
           {/* Slider Controls */}
           <div className="flex items-center justify-center mt-12 space-x-4">
@@ -223,12 +269,13 @@ const Alumni = () => {
             </button>
 
             <div className="flex space-x-2">
-              {[...Array(totalSlides)].map((_, index) => (
+              {alumni.map((alum, index) => (
                 <button
-                  key={index}
+                  key={alum.id}
                   onClick={() => handleSlideClick(index)}
-                  className={`w-3 h-3 rounded-full transition-all duration-300 ${currentSlide === index ? 'bg-indigo-600 w-6' : 'bg-indigo-200'
-                    }`}
+                  className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                    activeDotIndex === index ? 'bg-indigo-600 w-6' : 'bg-indigo-200'
+                  }`}
                   aria-label={`Go to slide ${index + 1}`}
                 />
               ))}
@@ -242,24 +289,6 @@ const Alumni = () => {
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
-            </button>
-
-            <button
-              onClick={toggleAutoPlay}
-              className={`p-2 rounded-full ${isAutoPlaying ? 'bg-indigo-600' : 'bg-gray-400'
-                } text-white hover:bg-indigo-700 transition-colors duration-300`}
-              aria-label={isAutoPlaying ? 'Pause autoplay' : 'Start autoplay'}
-            >
-              {isAutoPlaying ? (
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 9v6m4-6v6" />
-                </svg>
-              ) : (
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              )}
             </button>
           </div>
         </div>

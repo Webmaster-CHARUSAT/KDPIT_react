@@ -1,23 +1,31 @@
 import React, { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faCalendarAlt,
-  faTimesCircle,
-} from "@fortawesome/free-solid-svg-icons";
+import { faTimesCircle } from "@fortawesome/free-solid-svg-icons";
 
 import achievementsData from "../data/achievements.json";
 
 const DEFAULT_YEAR = "2024-25";
-const BASE_YEARS = ["2025-26", "2024-25"];
 const INITIAL_VISIBLE_COUNT = 8;
 
 const normalizeItems = (items = [], category) =>
-  items.map((item) => ({
+  items.map((item, index) => ({
     ...item,
     category,
     year: item.year || DEFAULT_YEAR,
+    _order: index,
   }));
+
+const sortNewestFirst = (items) =>
+  [...items].sort((a, b) => {
+    if (a.date && b.date) {
+      const dateDiff = new Date(b.date) - new Date(a.date);
+      if (dateDiff !== 0) return dateDiff;
+    } else if (a.date || b.date) {
+      return a.date ? -1 : 1;
+    }
+    return a._order - b._order;
+  });
 
 const interleaveItems = (students, faculty) => {
   const maxLen = Math.max(students.length, faculty.length);
@@ -31,7 +39,6 @@ const interleaveItems = (students, faculty) => {
 
 const AchievementsSection = () => {
   const [filter, setFilter] = useState("all");
-  const [yearFilter, setYearFilter] = useState("all");
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
   const [popupImage, setPopupImage] = useState(null);
 
@@ -46,60 +53,37 @@ const AchievementsSection = () => {
 
   const availableYears = useMemo(() => {
     const yearSet = new Set([
-      ...BASE_YEARS,
       ...studentsAll.map((item) => item.year),
       ...facultyAll.map((item) => item.year),
     ]);
-    return Array.from(yearSet).sort((a, b) => b.localeCompare(a));
+    return Array.from(yearSet).sort((a, b) =>
+      b.localeCompare(a, undefined, { numeric: true })
+    );
   }, [studentsAll, facultyAll]);
 
-  const yearSections = useMemo(() => {
-    const targetYears =
-      yearFilter === "all" ? availableYears : [yearFilter];
-
-    return targetYears.map((year) => {
-      const studentsFiltered = studentsAll.filter(
-        (item) => item.year === year
+  const filteredAchievements = useMemo(() => {
+    return availableYears.flatMap((year) => {
+      const studentsFiltered = sortNewestFirst(
+        studentsAll.filter((item) => item.year === year)
       );
-      const facultyFiltered = facultyAll.filter(
-        (item) => item.year === year
+      const facultyFiltered = sortNewestFirst(
+        facultyAll.filter((item) => item.year === year)
       );
 
-      let items = [];
       if (filter === "student") {
-        items = studentsFiltered;
-      } else if (filter === "faculty") {
-        items = facultyFiltered;
-      } else {
-        items = interleaveItems(studentsFiltered, facultyFiltered);
+        return studentsFiltered;
       }
-
-      return { year, items };
+      if (filter === "faculty") {
+        return facultyFiltered;
+      }
+      return interleaveItems(studentsFiltered, facultyFiltered);
     });
-  }, [availableYears, facultyAll, filter, studentsAll, yearFilter]);
+  }, [availableYears, facultyAll, filter, studentsAll]);
 
-  const totalMatchingCount = yearSections.reduce(
-    (sum, section) => sum + section.items.length,
-    0
-  );
-
-  let remaining = visibleCount;
-  const visibleSections = yearSections.map((section) => {
-    const sliced = remaining > 0 ? section.items.slice(0, remaining) : [];
-    remaining = Math.max(0, remaining - section.items.length);
-    return {
-      ...section,
-      visibleItems: sliced,
-    };
-  });
+  const visibleAchievements = filteredAchievements.slice(0, visibleCount);
 
   const handleCategoryChange = (nextFilter) => {
     setFilter(nextFilter);
-    setVisibleCount(INITIAL_VISIBLE_COUNT);
-  };
-
-  const handleYearChange = (nextYear) => {
-    setYearFilter(nextYear);
     setVisibleCount(INITIAL_VISIBLE_COUNT);
   };
 
@@ -131,34 +115,6 @@ const AchievementsSection = () => {
           <p className="text-gray-600 max-w-2xl mx-auto">
             Celebrating excellence and innovation in our academic community
           </p>
-        </div>
-
-        {/* Year Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
-          <button
-            onClick={() => handleYearChange("all")}
-            className={`inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${
-              yearFilter === "all"
-                ? "bg-gray-900 text-white shadow-md"
-                : "bg-white text-gray-700 border border-gray-300 hover:border-indigo-400 hover:text-indigo-600"
-            }`}
-          >
-            <FontAwesomeIcon icon={faCalendarAlt} className="text-xs" />
-            All Years
-          </button>
-          {availableYears.map((year) => (
-            <button
-              key={year}
-              onClick={() => handleYearChange(year)}
-              className={`inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${
-                yearFilter === year
-                  ? "bg-gray-900 text-white shadow-md"
-                  : "bg-white text-gray-700 border border-gray-300 hover:border-indigo-400 hover:text-indigo-600"
-              }`}
-            >
-              {year}
-            </button>
-          ))}
         </div>
 
         {/* Category Filters */}
@@ -195,93 +151,52 @@ const AchievementsSection = () => {
           </button>
         </div>
 
-        {/* Year-wise Achievement Sections */}
-        <div className="space-y-14">
-          {visibleSections.map((section) => {
-            const showEmptySection = section.items.length === 0;
-            if (section.visibleItems.length === 0 && !showEmptySection) {
-              return null;
-            }
+        {/* Achievements Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {visibleAchievements.map((achievement) => (
+            <motion.div
+              key={`${achievement.category}-${achievement.id}`}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              whileHover={{ y: -6, scale: 1.02 }}
+              className="relative bg-white rounded-xl shadow-md overflow-hidden cursor-pointer transition-all duration-150 hover:shadow-xl p-3 flex flex-col"
+              onClick={() => handleImageClick(achievement.image)}
+            >
+              {/* Card Top Badges */}
+              <div className="flex items-center justify-between gap-2 mb-2.5">
+                {/* Year Badge (Top Left) */}
+                <span className="bg-gray-100 text-gray-800 text-xs font-semibold px-3 py-1 rounded-full border border-gray-200">
+                  {achievement.year}
+                </span>
 
-            return (
-              <div key={section.year}>
-                <div className="flex items-center justify-between border-b border-gray-200 pb-3 mb-6">
-                  <div className="flex items-center gap-3">
-                    <span className="inline-block w-2.5 h-7 rounded-full bg-gradient-to-b from-indigo-600 to-purple-600"></span>
-                    <h3 className="text-2xl font-bold text-gray-800">
-                      Academic Year {section.year}
-                    </h3>
-                  </div>
-                  <span className="px-3.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
-                    {section.items.length}{" "}
-                    {section.items.length === 1
-                      ? "Achievement"
-                      : "Achievements"}
+                {/* Achievement Type Badge (Top Right) */}
+                {achievement.category === "faculty" ? (
+                  <span className="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                    Faculty
                   </span>
-                </div>
-
-                {showEmptySection ? (
-                  <div className="bg-white/80 border border-dashed border-gray-300 rounded-xl p-8 text-center text-gray-600">
-                    <p className="font-medium text-gray-700">
-                      No {filter === "all" ? "" : `${filter} `}achievements added for {section.year} yet.
-                    </p>
-                    <p className="text-sm text-gray-500 mt-1">
-                      New student and faculty achievements for {section.year} will appear here once added.
-                    </p>
-                  </div>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                    {section.visibleItems.map((achievement) => (
-                      <motion.div
-                        key={`${achievement.category}-${achievement.id}`}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.3 }}
-                        whileHover={{ y: -10, scale: 1.05 }}
-                        className="relative bg-white rounded-xl shadow-md overflow-hidden cursor-pointer transition-all duration-100 hover:shadow-xl"
-                        onClick={() => handleImageClick(achievement.image)}
-                      >
-                        {/* Year Badge */}
-                        <div className="absolute top-4 left-4 z-20">
-                          <span className="bg-white/90 backdrop-blur-sm text-gray-800 text-xs font-semibold px-3 py-1 rounded-full shadow-md">
-                            {achievement.year}
-                          </span>
-                        </div>
-
-                        {/* Achievement Type Badge */}
-                        <div className="absolute top-4 right-4 z-20">
-                          {achievement.category === "faculty" ? (
-                            <span className="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
-                              Faculty
-                            </span>
-                          ) : (
-                            <span className="bg-gradient-to-r from-blue-500 to-indigo-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
-                              Student
-                            </span>
-                          )}
-                        </div>
-
-                        {/* Card Image */}
-                        <div className="relative h-72">
-                          <img
-                            src={achievement.image}
-                            alt={achievement.title}
-                            className="w-full h-full object-cover"
-                            loading="lazy"
-                          />
-                          <div className="absolute inset-0"></div>
-                        </div>
-                      </motion.div>
-                    ))}
-                  </div>
+                  <span className="bg-gradient-to-r from-blue-500 to-indigo-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                    Student
+                  </span>
                 )}
               </div>
-            );
-          })}
+
+              {/* Card Image */}
+              <div className="relative w-full aspect-[4/5] bg-gray-50 rounded-lg overflow-hidden flex items-center justify-center p-1">
+                <img
+                  src={achievement.image}
+                  alt={achievement.title}
+                  className="w-full h-full object-contain"
+                  loading="lazy"
+                />
+              </div>
+            </motion.div>
+          ))}
         </div>
 
         {/* View More Button */}
-        {visibleCount < totalMatchingCount && (
+        {visibleCount < filteredAchievements.length && (
           <div className="text-center mt-12 z-20 relative">
             <button
               onClick={handleViewMore}

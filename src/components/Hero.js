@@ -9,7 +9,7 @@ const Hero = () => {
     {
       id: 1,
       image: "/images/extra/1.jpg",
-      title: "Welcome to Smt. Kundanben Dinsha Patel Department of Information Technology",
+      title: "Welcome to KD Patel Department of Information and Technology",
       subtitle: "Shaping the future through technology and innovation",
       btnText: "Explore Programs",
       btnLink: "#about"
@@ -145,10 +145,10 @@ const Hero = () => {
                   animate={{ opacity: index === currentSlide ? 1 : 0, y: index === currentSlide ? 0 : 30 }}
                   transition={{ duration: 0.8, delay: 0.2 }}
                 >
-                  <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
+                  <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 leading-tight">
                     {slide.title}
                   </h1>
-                  <p className="text-lg md:text-xl text-gray-100 mb-8">
+                  <p className="text-base md:text-lg text-gray-100 mb-8">
                     {slide.subtitle}
                   </p>
                   <a 

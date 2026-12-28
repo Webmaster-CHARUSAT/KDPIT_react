@@ -318,7 +318,7 @@ const BestPracticesSection = () => {
           {bestPractices.map((practice) => (
             <motion.div
               key={practice.id}
-              className="bg-white p-6 rounded-3xl shadow-lg border border-gray-200 cursor-pointer h-full flex flex-col justify-start text-center transition-colors duration-300"
+              className="bg-white p-6 rounded-3xl shadow-lg border border-gray-200 cursor-default h-full flex flex-col justify-start text-center transition-colors duration-300"
               variants={itemVariants}
               whileHover={{ 
                 y: -5,
