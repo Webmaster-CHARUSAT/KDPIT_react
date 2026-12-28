@@ -5,7 +5,7 @@ import { faFacebookF, faTwitter, faLinkedinIn, faInstagram } from '@fortawesome/
 
 const Contact = () => {
   return (
-    <section id="contact" className=" py-10"
+    <section id="contact" className="py-12 md:py-16"
   style={{backgroundColor: 'var(--section-bg)'}}>
       <div className="container mx-auto px-4 ">
         <div className="text-center mb-8">
@@ -51,9 +51,9 @@ const Contact = () => {
               <div className="w-10 h-10 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full flex items-center justify-center text-white text-lg shrink-0 mr-4">
                 <FontAwesomeIcon icon={faEnvelope} />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h4 className="text-base font-medium text-gray-800 mb-1">Email</h4>
-                <a href="mailto:hod.it@charusat.ac.in" className="hover:text-green-400 transition-colors duration-300">
+                <a href="mailto:hod.it@charusat.ac.in" className="hover:text-green-400 transition-colors duration-300 break-all">
                     hod.it@charusat.ac.in
                   </a>
               </div>
@@ -96,12 +96,12 @@ const Contact = () => {
           </div>
           
           {/* Map - 2/3 of the grid */}
-          <div className="rounded-xl overflow-hidden shadow-md lg:col-span-2">
+          <div className="rounded-xl overflow-hidden shadow-md lg:col-span-2 h-[280px] sm:h-[340px] lg:h-full lg:min-h-[340px]">
             <iframe 
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.1461558974!2d72.81814731496287!3d22.59923698517298!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e50c30bd44029%3A0xcb37ad8a1a352aa5!2sCHARUSAT!5e0!3m2!1sen!2sin!4v1647419892548!5m2!1sen!2sin" 
               width="100%" 
               height="100%" 
-              style={{ border: 0, minHeight: '300px' }} 
+              style={{ border: 0 }} 
               allowFullScreen="" 
               loading="lazy" 
               title="CHARUSAT Location"

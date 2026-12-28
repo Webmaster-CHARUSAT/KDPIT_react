@@ -617,7 +617,7 @@ const ProjectsPage = () => {
               
               {/* Project Info */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                <div className="col-span-2">
+                <div className="md:col-span-2">
                   <h3 className="text-lg font-semibold text-gray-800 mb-3">Project Description</h3>
                   <p className="text-gray-600 mb-4">{selectedProject.description}</p>
                   
