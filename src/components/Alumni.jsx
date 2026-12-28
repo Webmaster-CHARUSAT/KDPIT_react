@@ -188,12 +188,12 @@ const Alumni = () => {
   const activeDotIndex = currentIndex % totalAlumni;
 
   return (
-    <section id="alumni" className="py-20 bg-white/70">
+    <section id="alumni" className="py-14 md:py-20 bg-white/70">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16" data-aos="fade-up">
+        <div className="text-center mb-10 md:mb-16" data-aos="fade-up">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Notable Alumni</h2>
           <div className="w-24 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 mx-auto mb-6 rounded-full"></div>
-          <p className="text-gray-600 max-w-2xl mx-auto">Our graduates have gone on to achieve remarkable success in their careers</p>
+          <p className="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto">Our graduates have gone on to achieve remarkable success in their careers</p>
         </div>
 
         <div
@@ -217,7 +217,7 @@ const Alumni = () => {
                   className="flex-shrink-0 px-3 md:px-4 flex flex-col items-center text-center group"
                 >
                   <div className="relative mb-4">
-                    <div className="w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-white shadow-lg group-hover:scale-105 transition-transform duration-300">
+                    <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-white shadow-lg group-hover:scale-105 transition-transform duration-300">
                       <img
                         src={alum.image}
                         alt={alum.name}
@@ -257,24 +257,24 @@ const Alumni = () => {
           </div>
 
           {/* Slider Controls */}
-          <div className="flex items-center justify-center mt-12 space-x-4">
+          <div className="flex flex-wrap items-center justify-center mt-8 md:mt-12 gap-3 sm:gap-4">
             <button
               onClick={handlePrevSlide}
               className="p-2 rounded-full bg-indigo-600 text-white hover:bg-indigo-700 transition-colors duration-300"
               aria-label="Previous slide"
             >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
             </button>
 
-            <div className="flex space-x-2">
+            <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
               {alumni.map((alum, index) => (
                 <button
                   key={alum.id}
                   onClick={() => handleSlideClick(index)}
-                  className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                    activeDotIndex === index ? 'bg-indigo-600 w-6' : 'bg-indigo-200'
+                  className={`h-2.5 sm:h-3 rounded-full transition-all duration-300 ${
+                    activeDotIndex === index ? 'bg-indigo-600 w-5 sm:w-6' : 'bg-indigo-200 w-2.5 sm:w-3'
                   }`}
                   aria-label={`Go to slide ${index + 1}`}
                 />
@@ -286,7 +286,7 @@ const Alumni = () => {
               className="p-2 rounded-full bg-indigo-600 text-white hover:bg-indigo-700 transition-colors duration-300"
               aria-label="Next slide"
             >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </button>

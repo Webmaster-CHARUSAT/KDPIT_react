@@ -290,22 +290,22 @@ const Certifications = () => {
     <section
       id="certifications"
       ref={sectionRef}
-      className="bg-white/70 py-20"
+      className="bg-white/70 py-14 md:py-20"
     >
       <div className="container mx-auto px-4">
         {/* Section Title */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10 md:mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
             Industry Recognized Certification Courses
           </h2>
           <div className="w-28 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 mx-auto mb-6 rounded-full"></div>
-          <p className="text-gray-600 max-w-2xl mx-auto">
+          <p className="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto">
             Enhance your skills and employability with our industry-partnered certification programs
           </p>
         </div>
 
         {/* Certification Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 ">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
           {certifications.map((cert) => (
             <a
               key={cert.id}
@@ -316,11 +316,11 @@ const Certifications = () => {
               aria-label={`Learn more about ${cert.name}`}
             >
               {/* Card Header with Logo */}
-              <div className="flex items-center justify-center p-4 bg-gray-50 border-b border-gray-100 max-h-[200px] overflow-hidden">
+              <div className="flex items-center justify-center p-4 bg-gray-50 border-b border-gray-100 h-[140px] sm:h-[160px] overflow-hidden">
                 <img
                   src={cert.logo}
                   alt={cert.provider}
-                  className="max-h-[100%] transition-transform duration-300 group-hover:scale-105 object-contain"
+                  className="max-h-full max-w-full transition-transform duration-300 group-hover:scale-105 object-contain"
                 />
               </div>
             
