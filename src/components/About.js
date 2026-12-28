@@ -257,29 +257,29 @@ const About = () => {
   return (
     <section
       id="about"
-      className="pb-20 bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/50 relative overflow-hidden"
+      className="pt-14 md:pt-20 pb-14 md:pb-20 bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/50 relative overflow-hidden"
     >
       {/* Background Elements
       <div className="absolute inset-0 bg-grid-pattern opacity-[0.02]"></div>
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-gradient-to-r from-blue-400/10 to-indigo-400/10 rounded-full blur-3xl"></div>
       <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-gradient-to-r from-purple-400/10 to-pink-400/10 rounded-full blur-3xl"></div> */}
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-20"
+          className="text-center mb-12 md:mb-20"
         >
           <div className="inline-flex items-center gap-2 bg-white/70 backdrop-blur-sm px-4 py-2 rounded-full border border-indigo-100 mb-4">
             <div className="w-2 h-2 bg-indigo-500 rounded-full animate-pulse"></div>
-            <span className="text-sm font-medium text-indigo-600 uppercase tracking-wider">
+            <span className="text-xs sm:text-sm font-medium text-indigo-600 uppercase tracking-wider">
               About Our Department
             </span>
           </div>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
             <span className="bg-gradient-to-r from-slate-800 via-indigo-800 to-slate-800 bg-clip-text text-transparent">
               Shaping the Future of
             </span>
@@ -309,24 +309,24 @@ const About = () => {
                   <img
                     src="/images/about/department.webp"
                     alt="Department Building"
-                    className="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-56 sm:h-64 md:h-72 object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
 
                   {/* Floating Badge */}
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <div className="bg-white/95 backdrop-blur-sm rounded-xl p-3 border border-white/20">
-                      <div className="flex items-center justify-between">
+                  <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4">
+                    <div className="bg-white/95 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 border border-white/20">
+                      <div className="flex items-center justify-between gap-2">
                         <div>
-                          <h4 className="font-bold text-slate-800 text-base">
+                          <h4 className="font-bold text-slate-800 text-sm sm:text-base">
                             Excellence in IT Education
                           </h4>
-                          <p className="text-sm text-slate-600">
+                          <p className="text-xs sm:text-sm text-slate-600">
                             Since 2000 • 24+ Years of Innovation
                           </p>
                         </div>
-                        <div className="w-10 h-10 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full flex items-center justify-center">
-                          <BookOpen className="w-5 h-5 text-white" />
+                        <div className="w-9 h-9 sm:w-10 sm:h-10 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full flex items-center justify-center flex-shrink-0">
+                          <BookOpen className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
                         </div>
                       </div>
                     </div>
@@ -435,7 +435,7 @@ const About = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
         >
           {stats.map((stat) => {
             const IconComponent = stat.icon;
@@ -451,23 +451,23 @@ const About = () => {
                 ></div>
 
                 {/* Card */}
-                <div className="relative bg-white/80 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/50 shadow-lg hover:shadow-xl transform hover:-translate-y-2 transition-all duration-500">
+                <div className="relative bg-white/80 backdrop-blur-sm rounded-2xl p-5 sm:p-8 text-center border border-white/50 shadow-lg hover:shadow-xl transform hover:-translate-y-2 transition-all duration-500 h-full">
                   {/* Icon */}
                   <div
-                    className={`w-16 h-16 mx-auto mb-4 bg-gradient-to-r ${stat.color} rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}
+                    className={`w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-3 sm:mb-4 bg-gradient-to-r ${stat.color} rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}
                   >
-                    <IconComponent className="w-8 h-8 text-white" />
+                    <IconComponent className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
                   </div>
 
                   {/* Number */}
                   <h3
-                    className={`text-4xl lg:text-5xl font-bold mb-2 bg-gradient-to-r ${stat.color} bg-clip-text text-transparent`}
+                    className={`text-2xl sm:text-4xl lg:text-5xl font-bold mb-1 sm:mb-2 bg-gradient-to-r ${stat.color} bg-clip-text text-transparent`}
                   >
                     <CountUpAnimation end={stat.number} suffix={stat.suffix} />
                   </h3>
 
                   {/* Label */}
-                  <p className="text-slate-600 font-medium">{stat.text}</p>
+                  <p className="text-slate-600 text-xs sm:text-base font-medium">{stat.text}</p>
 
                   {/* Decorative Line */}
                   <div

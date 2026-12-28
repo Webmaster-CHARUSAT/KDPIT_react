@@ -102,26 +102,26 @@ const AchievementsSection = () => {
   return (
     <section
       id="achievements"
-      className="relative py-20 overflow-hidden z-10"
+      className="relative py-14 md:py-20 overflow-hidden z-10"
       style={{ backgroundColor: "var(--section-bg)" }}
     >
       <div className="container mx-auto px-4 z-20 relative">
         {/* Section Title */}
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-extrabold text-gray-800 mb-4">
+        <div className="text-center mb-10 md:mb-12">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-800 mb-4">
             Achievements
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 mx-auto mb-4 rounded-full"></div>
-          <p className="text-gray-600 max-w-2xl mx-auto">
+          <p className="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto">
             Celebrating excellence and innovation in our academic community
           </p>
         </div>
 
         {/* Category Filters */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-8 md:mb-10">
           <button
             onClick={() => handleCategoryChange("all")}
-            className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+            className={`px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 ${
               filter === "all"
                 ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md hover:shadow-lg"
                 : "bg-white text-gray-700 border border-gray-300 hover:border-indigo-400 hover:text-indigo-600"
@@ -131,7 +131,7 @@ const AchievementsSection = () => {
           </button>
           <button
             onClick={() => handleCategoryChange("student")}
-            className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+            className={`px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 ${
               filter === "student"
                 ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md hover:shadow-lg"
                 : "bg-white text-gray-700 border border-gray-300 hover:border-indigo-400 hover:text-indigo-600"
@@ -141,7 +141,7 @@ const AchievementsSection = () => {
           </button>
           <button
             onClick={() => handleCategoryChange("faculty")}
-            className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+            className={`px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 ${
               filter === "faculty"
                 ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md hover:shadow-lg"
                 : "bg-white text-gray-700 border border-gray-300 hover:border-indigo-400 hover:text-indigo-600"
@@ -211,11 +211,11 @@ const AchievementsSection = () => {
       {/* Image Popup */}
       {popupImage && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
           onClick={closePopup}
         >
           <div
-            className="relative bg-white rounded-2xl overflow-hidden shadow-2xl p-2 max-w-4xl max-h-[90vh]"
+            className="relative bg-white rounded-2xl overflow-hidden shadow-2xl p-2 w-full max-w-4xl max-h-[90vh]"
             onClick={(e) => e.stopPropagation()}
           >
             <button

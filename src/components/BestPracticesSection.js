@@ -297,19 +297,19 @@ const BestPracticesSection = () => {
   };
 
   return (
-    <section className="bg-white/70 py-20 px-4">
+    <section className="bg-white/70 py-14 md:py-20 px-4">
       <div className="container mx-auto">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-800">Our Best Practices</h2>
-          <p className="text-xl text-gray-500 mt-4 max-w-2xl mx-auto">
+        <div className="text-center mb-10 md:mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-800">Our Best Practices</h2>
+          <p className="text-base sm:text-lg md:text-xl text-gray-500 mt-3 md:mt-4 max-w-2xl mx-auto">
             Our commitment to excellence through innovative educational approaches.
           </p>
         </div>
 
         {/* Practices Grid */}
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8"
+          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-5 md:gap-6 lg:gap-8"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -318,7 +318,7 @@ const BestPracticesSection = () => {
           {bestPractices.map((practice) => (
             <motion.div
               key={practice.id}
-              className="bg-white p-6 rounded-3xl shadow-lg border border-gray-200 cursor-default h-full flex flex-col justify-start text-center transition-colors duration-300"
+              className="bg-white p-5 sm:p-6 rounded-3xl shadow-lg border border-gray-200 cursor-default h-full flex flex-col justify-start text-center transition-colors duration-300"
               variants={itemVariants}
               whileHover={{ 
                 y: -5,
