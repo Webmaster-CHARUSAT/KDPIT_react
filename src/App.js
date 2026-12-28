@@ -23,6 +23,7 @@ import FacultyDirectory from "./components/Faculty";
 import ProjectsPage from "./components/projects";
 import MessageSection from "./components/Message";
 import DriveContentViewer from "./components/Drive";
+import EMagazineViewer from "./components/EMagazineViewer";
 
 function App() {
   useEffect(() => {
@@ -70,6 +71,7 @@ function App() {
           <Route path="/faculty" element={<FacultyDirectory />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/drive" element={<DriveContentViewer />} />
+          <Route path="/e-magazine" element={<EMagazineViewer />} />
           {/* Add more routes for other standalone pages if needed */}
         </Routes>
 

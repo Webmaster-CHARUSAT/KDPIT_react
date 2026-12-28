@@ -4,9 +4,41 @@ import { motion, AnimatePresence } from "framer-motion";
 
 // ----- Menu Structure -----
 const menuStructure = {
-  academics: {
-    label: "Academics",
-    path: "/#academics",
+  labEquipments: {
+    label: "Lab Equipments",
+    path: "#",
+    disabled: true,
+  },
+  eMagazine: {
+    label: "E-Magazine",
+    path: "/#e-magazine",
+    submenu: {
+      eMagazine2025: {
+        label: "E-Magazine 2025",
+        path: "/e-magazine?src=/Files/e-magazine/e-magazine-2k25.pdf&title=E-Magazine%202025",
+        external: true,
+      },
+      eMagazine2024: {
+        label: "E-Magazine 2024",
+        path: "/e-magazine?src=/Files/e-magazine/e-magazine-2k24.pdf&title=E-Magazine%202024",
+        external: true,
+      },
+      eMagazine2023: {
+        label: "E-Magazine 2023",
+        path: "/e-magazine?src=/Files/e-magazine/e-magazine-2k23.pdf&title=E-Magazine%202023",
+        external: true,
+      },
+      eMagazine2022: {
+        label: "E-Magazine 2022",
+        path: "/e-magazine?src=/Files/e-magazine/e-magazine-2k22.pdf&title=E-Magazine%202022",
+        external: true,
+      },
+    },
+  },
+  studentCorner: {
+    label: "Student Corner",
+    path: "https://drive.google.com/file/d/1R43bm9OBMy74JAz8SMx_-T4RMSyDhD0R/view?usp=drive_link",
+    external: true,
     submenu: {
       practicalList: {
         label: "Practical List",
@@ -26,18 +58,6 @@ const menuStructure = {
         path: "/drive?folderId=115HPgIpmlYlx29mFq3Bk6RyooQCljoyl&heading=SYLLABUS",
         external: true,
       },
-    },
-  },
-  labEquipments: {
-    label: "Lab Equipments",
-    path: "#",
-    disabled: true,
-  },
-  studentCorner: {
-    label: "Student Corner",
-    path: "https://drive.google.com/file/d/1R43bm9OBMy74JAz8SMx_-T4RMSyDhD0R/view?usp=drive_link",
-    external: true,
-    submenu: {
       academicCalendar: {
         label: "Academic Calendar",
         path: "/Files/Academic_Calendar_2026-27_EVEN_Sem.pdf",
@@ -83,32 +103,6 @@ const menuStructure = {
         path: "https://drive.google.com/drive/folders/1aYBRcmhJJXvYBq8ojPKlc5AVUqZa6Cpi",
         external: true,
       },
-      eMagazine: {
-        label: "E-Magazine",
-        path: "/#e-magazine",
-        submenu: {
-          eMagazine2025: {
-            label: "E-Magazine 2025",
-            path: "https://charusat.edu.in/cspit/it/e-magazine/2k25/",
-            external: true,
-          },
-          eMagazine2024: {
-            label: "E-Magazine 2024",
-            path: "https://charusat.edu.in/cspit/it/e-magazine/2k24/",
-            external: true,
-          },
-          eMagazine2023: {
-            label: "E-Magazine 2023",
-            path: "https://charusat.edu.in/cspit/it/e-magazine/2k23/",
-            external: true,
-          },
-          eMagazine2022: {
-            label: "E-Magazine 2022",
-            path: "https://charusat.edu.in/cspit/it/e-magazine/2k22/",
-            external: true,
-          },
-        },
-      },
       // researchLabs: {
       //   label: "Research Labs",
       //   path: "https://charusat.edu.in/cspit/it/lab.html",
@@ -143,6 +137,24 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Opens the e-magazine in a popup window sized to the full screen.
+  const openMagazinePopup = (path) => {
+    const w = window.screen.availWidth;
+    const h = window.screen.availHeight;
+    const popup = window.open(
+      path,
+      "emagazine",
+      `popup=yes,width=${w},height=${h},left=0,top=0,resizable=yes,scrollbars=no`
+    );
+    if (popup) {
+      try { popup.moveTo(0, 0); popup.resizeTo(w, h); } catch (e) { /* ignore */ }
+      popup.focus();
+    } else {
+      window.location.href = path; // popup blocked
+    }
+  };
+  const isMagazinePath = (path) => typeof path === "string" && path.startsWith("/e-magazine");
+
   // Navigation
   const handleNavigation = (path, external = false) => {
     setMobileMenuOpen(false);
@@ -150,7 +162,9 @@ const Navbar = () => {
     if (!path || path === "#") {
       return;
     }
-    if (external) {
+    if (isMagazinePath(path)) {
+      openMagazinePopup(path);
+    } else if (external) {
       window.open(path, "_blank", "noopener noreferrer");
     } else if (path.startsWith("/#")) {
       const el = document.getElementById(path.substring(2));
@@ -205,6 +219,13 @@ const Navbar = () => {
             ) : (
               <a
                 href={item.path}
+                onClick={(e) => {
+                  if (isMagazinePath(item.path)) {
+                    e.preventDefault();
+                    setHoverPath([]);
+                    openMagazinePopup(item.path);
+                  }
+                }}
                 target={item.external ? "_blank" : "_self"}
                 rel={item.external ? "noopener noreferrer" : ""}
                 className="w-full flex items-center px-4 py-3 text-gray-700 hover:text-indigo-600 relative"
