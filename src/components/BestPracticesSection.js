@@ -309,7 +309,7 @@ const BestPracticesSection = () => {
 
         {/* Practices Grid */}
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-5 md:gap-6 lg:gap-8"
+          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -318,7 +318,7 @@ const BestPracticesSection = () => {
           {bestPractices.map((practice) => (
             <motion.div
               key={practice.id}
-              className="bg-white p-5 sm:p-6 rounded-3xl shadow-lg border border-gray-200 cursor-default h-full flex flex-col justify-start text-center transition-colors duration-300"
+              className="bg-white p-4 rounded-2xl shadow-md border border-gray-200 cursor-default flex flex-col justify-start text-center transition-colors duration-300"
               variants={itemVariants}
               whileHover={{ 
                 y: -5,
@@ -327,19 +327,19 @@ const BestPracticesSection = () => {
               }}
             >
               <div className="flex flex-col items-center">
-                <div className="w-20 h-20 rounded-2xl flex items-center justify-center mb-4 transition-colors duration-300"
+                <div className="w-14 h-14 rounded-xl flex items-center justify-center mb-3 transition-colors duration-300"
                   style={{
                     backgroundColor: practice.color,
                     boxShadow: `0 4px 6px rgba(0,0,0,0.1)`
                   }}
                 >
-                  <FontAwesomeIcon icon={practice.icon} className="text-white text-4xl" />
+                  <FontAwesomeIcon icon={practice.icon} className="text-white text-2xl" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-800 leading-tight mb-2">
+                <h3 className="text-base sm:text-lg font-bold text-gray-800 leading-snug mb-1.5">
                   {practice.title}
                 </h3>
               </div>
-              <p className="text-gray-600 mb-4 flex-grow">{practice.description}</p>
+              <p className="text-sm text-gray-600 leading-relaxed m-0">{practice.description}</p>
               
               {/* <ul className="list-disc list-inside text-gray-500 text-sm space-y-1 mt-auto text-left">
                 <li className="font-medium text-gray-700">{practice.bullets[0]}</li>
