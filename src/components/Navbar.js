@@ -130,11 +130,20 @@ const Navbar = () => {
   const [openMobileMenus, setOpenMobileMenus] = useState({});
   const hoverTimeout = useRef(null);
 
-  // Scroll effect
+  // Scroll effect & close mobile menu on desktop resize
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setMobileMenuOpen(false);
+      }
+    };
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
+    };
   }, []);
 
   // Opens the e-magazine in a popup window sized to the full screen.
@@ -321,14 +330,14 @@ const Navbar = () => {
             : "bg-black/20 backdrop-blur-sm"
         }`}
       >
-        <div className="mx-auto px-6 lg:px-8">
+        <div className="mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             {/* Logo */}
-            <a href="/" className="flex items-center">
+            <a href="/" className="flex items-center flex-shrink-0">
               <motion.img
                 src="/images/logo.webp"
                 alt="Logo"
-                className="h-10 lg:h-12"
+                className="h-9 sm:h-10 lg:h-12 w-auto"
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5 }}
