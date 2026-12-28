@@ -13,6 +13,12 @@
       "image": "./images/achievements/2025-26/students/student_5m.jpg"
     },
     {
+      "id": 75,
+      "title": "Avi Patel, Krish Bhingradiya, Anmol Dholiya, Romit Kakadiya & Yashvi Antala - First Prize (₹2,00,000) at Seva First Innovation Challenge (SFIC)",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/s_6.jpg"
+    },
+    {
       "id": 39,
       "title": "Brij Vishalkumar Patel - SSIP Grant ₹1,20,000 for AURA AI",
       "year": "2025-26",
@@ -29,6 +35,36 @@
       "title": "Mansi Jogani & Naitik Patel - Interns at SproutSong",
       "year": "2025-26",
       "image": "./images/achievements/2025-26/students/student_2_1.jpg"
+    },
+    {
+      "id": 76,
+      "title": "Dhairya Shah - NPTEL Certified (Elite + Top 2%) in Introduction to Operating System",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/s_1.jpg"
+    },
+    {
+      "id": 77,
+      "title": "Naitik Patel - NPTEL Certified (Elite + Top 5%) in Introduction to Operating System",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/s_2.jpg"
+    },
+    {
+      "id": 78,
+      "title": "Tanishq Mehta - NPTEL Certified (Elite + Top 5%) in Introduction to Operating System",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/s_3.jpg"
+    },
+    {
+      "id": 79,
+      "title": "Jinay Shah - NPTEL Certified (Elite + Top 5%) in Introduction to Operating System",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/s_4.jpg"
+    },
+    {
+      "id": 80,
+      "title": "Diya Shah - NPTEL Certified (Elite + Top 5%) in Introduction to Operating System",
+      "year": "2025-26",
+      "image": "./images/achievements/2025-26/students/s_5.jpg"
     },
     {
       "id": 42,

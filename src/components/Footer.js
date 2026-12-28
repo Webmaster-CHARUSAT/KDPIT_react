@@ -181,7 +181,7 @@ const Footer = () => {
                 </li>
                 <li>
                   <a
-                    href="https://charusat.edu.in:912/OthPaymentApp/frmFeesPayment.aspx"
+                    href="https://support.charusat.edu.in/FeesPaymentApp/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-gray-300 hover:text-green-400 flex items-center transition-all duration-300 hover:translate-x-1 py-1"

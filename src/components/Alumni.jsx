@@ -14,7 +14,7 @@ const Alumni = () => {
       image: '/images/alumni/Aaditya_Khetan.webp',
       position: '',
       company: 'Swiggy',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/aaditya-khetan/',
       logo: '/images/alumni/logo/Swiggy.jpeg'
     },
     {
@@ -23,7 +23,7 @@ const Alumni = () => {
       image: '/images/alumni/Aradhi_Sadrani.webp',
       position: '',
       company: 'Amazon',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/aradhi-sadrani-3451a5160/',
       logo: '/images/alumni/logo/Amazon.png'
     },
     {
@@ -32,7 +32,7 @@ const Alumni = () => {
       image: '/images/alumni/Ayush_Gadhiya.webp',
       position: '',
       company: 'Sony',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/ayush-ghadiya-8982581a9/',
       logo: '/images/alumni/logo/Sony.png'
     },
     {
@@ -41,7 +41,7 @@ const Alumni = () => {
       image: '/images/alumni/Chirag_Mehta.webp',
       position: '',
       company: 'Microsoft',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/chiragmehta1409/',
       logo: '/images/alumni/logo/Microsoft.jpg'
     },
     {
@@ -50,7 +50,7 @@ const Alumni = () => {
       image: '/images/alumni/Megha_Goriya.webp',
       position: '',
       company: 'IBM',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/megha-goriya-067/',
       logo: '/images/alumni/logo/IBM.png'
     },
     {
@@ -77,7 +77,7 @@ const Alumni = () => {
       image: '/images/alumni/Arjun_Rupavatia.webp',
       position: '',
       company: 'Motorola',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/arjun-rupavatia/',
       logo: '/images/alumni/logo/Motorola.png'
     },
     {
@@ -86,7 +86,7 @@ const Alumni = () => {
       image: '/images/alumni/Jeel_Soni.webp',
       position: '',
       company: 'Amazon',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/jeel-soni/',
       logo: '/images/alumni/logo/Amazon.png'
     },
     {
@@ -95,8 +95,17 @@ const Alumni = () => {
       image: '/images/alumni/Mann_Mehta.webp',
       position: '',
       company: 'Google',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/mann-mehta-b3633b172/',
       logo: '/images/alumni/logo/Google.png'
+    },
+    {
+      id: 11,
+      name: 'Manush Parikh',
+      image: '/images/alumni/Manush_Parikh.jpg',
+      position: '',
+      company: 'ScaleCapacity',
+      linkedin: 'https://www.linkedin.com/in/manush-parikh/',
+      logo: '/images/alumni/logo/ScaleCapacity.jpg'
     }
   ];
 

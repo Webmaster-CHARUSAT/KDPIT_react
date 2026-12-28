@@ -11,9 +11,12 @@ import {
   faFilter,
 } from "@fortawesome/free-solid-svg-icons";
 
+const INITIAL_VISIBLE_COUNT = 12;
+
 const Gallery = () => {
   const [selectedImage, setSelectedImage] = useState(null);
   const [activeFilter, setActiveFilter] = useState("all");
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   const galleryImages = [
@@ -65,6 +68,246 @@ const Gallery = () => {
       title: "AWS Workshop",
       category: "workshops",
     },
+    {
+      id: 9,
+      src: "/images/gallery/events/e1.webp",
+      title: "React.js vs Next.js Tech Session",
+      category: "workshops",
+    },
+    {
+      id: 10,
+      src: "/images/gallery/events/e2.webp",
+      title: "React Boilerplate Hands-on Session",
+      category: "workshops",
+    },
+    {
+      id: 11,
+      src: "/images/gallery/events/e3.webp",
+      title: "Department Seminar & Faculty Interaction",
+      category: "events",
+    },
+    {
+      id: 12,
+      src: "/images/gallery/events/e4.webp",
+      title: "Robotics & Maze-Solving Competition",
+      category: "events",
+    },
+    {
+      id: 13,
+      src: "/images/gallery/events/e5.webp",
+      title: "Binary-Themed Atrium Celebration",
+      category: "campus",
+    },
+    {
+      id: 14,
+      src: "/images/gallery/events/e6.webp",
+      title: "IoT & Hardware Project Evaluation",
+      category: "academic",
+    },
+    {
+      id: 15,
+      src: "/images/gallery/events/e7.webp",
+      title: "Lab Project Mentoring & Review",
+      category: "academic",
+    },
+    {
+      id: 16,
+      src: "/images/gallery/events/e8.webp",
+      title: "Smart Hardware Prototype Demonstration",
+      category: "academic",
+    },
+    {
+      id: 17,
+      src: "/images/gallery/events/e9.webp",
+      title: "Department Session Group Photo",
+      category: "campus",
+    },
+    {
+      id: 18,
+      src: "/images/gallery/events/e10.webp",
+      title: "International Student Seminar Session",
+      category: "events",
+    },
+    {
+      id: 19,
+      src: "/images/gallery/events/e11.webp",
+      title: "Guest Seminar Group Photograph",
+      category: "events",
+    },
+    {
+      id: 20,
+      src: "/images/gallery/events/e12.webp",
+      title: "Terraform Infrastructure Automation Webinar",
+      category: "workshops",
+    },
+    {
+      id: 21,
+      src: "/images/gallery/events/e13.webp",
+      title: "Cloud Automation Hands-on Webinar",
+      category: "workshops",
+    },
+    {
+      id: 22,
+      src: "/images/gallery/events/e14.webp",
+      title: "Breaking Barriers as a Girl in Tech",
+      category: "events",
+    },
+    {
+      id: 23,
+      src: "/images/gallery/events/e15.webp",
+      title: "Campus to Cloud Engineering Alumni Talk",
+      category: "events",
+    },
+    {
+      id: 24,
+      src: "/images/gallery/events/e16.webp",
+      title: "Workshop on Industrial IoT (IIoT)",
+      category: "workshops",
+    },
+    {
+      id: 25,
+      src: "/images/gallery/events/e17.webp",
+      title: "ESP32 & Embedded Systems Lab Session",
+      category: "workshops",
+    },
+    {
+      id: 26,
+      src: "/images/gallery/events/e18.webp",
+      title: "Applied Deep Learning Workshop Lecture",
+      category: "workshops",
+    },
+    {
+      id: 27,
+      src: "/images/gallery/events/e19.webp",
+      title: "Applied Deep Learning in Healthcare Workshop",
+      category: "workshops",
+    },
+    {
+      id: 28,
+      src: "/images/gallery/events/e20.webp",
+      title: "Project Research & Planning Session",
+      category: "academic",
+    },
+    {
+      id: 29,
+      src: "/images/gallery/events/e21.webp",
+      title: "Resume Building & Career Readiness Talk",
+      category: "academic",
+    },
+    {
+      id: 30,
+      src: "/images/gallery/events/e22.webp",
+      title: "Coder's Arcade 3.0 Prize Distribution",
+      category: "events",
+    },
+    {
+      id: 31,
+      src: "/images/gallery/events/e23.webp",
+      title: "Solution Challenge 2026 Winners",
+      category: "events",
+    },
+    {
+      id: 32,
+      src: "/images/gallery/events/e24.webp",
+      title: "Academic & Career Guidance Lab Session",
+      category: "academic",
+    },
+    {
+      id: 33,
+      src: "/images/gallery/events/e25.webp",
+      title: "Expert Talk on Python Engineering",
+      category: "events",
+    },
+    {
+      id: 34,
+      src: "/images/gallery/events/e26.webp",
+      title: "Interactive Seminar with Live Q&A",
+      category: "events",
+    },
+    {
+      id: 35,
+      src: "/images/gallery/events/e27.webp",
+      title: "Student Seminar & Technical Session",
+      category: "events",
+    },
+    {
+      id: 36,
+      src: "/images/gallery/events/e28.webp",
+      title: "Eloquence Club Activity & Group Photo",
+      category: "cultural",
+    },
+    {
+      id: 37,
+      src: "/images/gallery/events/e29.webp",
+      title: "Group Discussion & Mock Interview Session",
+      category: "academic",
+    },
+    {
+      id: 38,
+      src: "/images/gallery/events/e30.webp",
+      title: "Classroom Interactive Technical Session",
+      category: "academic",
+    },
+    {
+      id: 39,
+      src: "/images/gallery/events/e31.webp",
+      title: "Seminar Hall Audience Engagement",
+      category: "events",
+    },
+    {
+      id: 40,
+      src: "/images/gallery/events/e32.webp",
+      title: "Hands-on Workshop on Model Context Protocol",
+      category: "workshops",
+    },
+    {
+      id: 41,
+      src: "/images/gallery/events/e33.webp",
+      title: "MCP Workshop Faculty & Student Group",
+      category: "workshops",
+    },
+    {
+      id: 42,
+      src: "/images/gallery/events/e34.webp",
+      title: "Networking & Simulation Hands-on Session",
+      category: "workshops",
+    },
+    {
+      id: 43,
+      src: "/images/gallery/events/e35.webp",
+      title: "Networking Lab Faculty Mentoring",
+      category: "workshops",
+    },
+    {
+      id: 44,
+      src: "/images/gallery/events/e36.webp",
+      title: "Auditorium Seminar Faculty & Students",
+      category: "events",
+    },
+    {
+      id: 45,
+      src: "/images/gallery/events/e37.webp",
+      title: "Expert Talk in Main Auditorium",
+      category: "events",
+    },
+    {
+      id: 46,
+      src: "/images/gallery/events/e38.webp",
+      title: "Department Seminar Group Photograph",
+      category: "campus",
+    },
+    {
+      id: 47,
+      src: "/images/gallery/events/e39.webp",
+      title: "Auditorium Technical Session Audience",
+      category: "events",
+    },
+    {
+      id: 48,
+      src: "/images/gallery/events/e40.webp",
+      title: "Technical Lab Hands-on Mentoring",
+      category: "academic",
+    },
     // { id: 9, src: '/images/gallery/gallery9.jpg', title: 'Award Ceremony', category: 'events' }
   ];
 
@@ -83,9 +326,16 @@ const Gallery = () => {
       ? galleryImages
       : galleryImages.filter((img) => img.category === activeFilter);
 
+  const visibleImages = filteredImages.slice(0, visibleCount);
+
+  const handleFilterChange = (filterKey) => {
+    setActiveFilter(filterKey);
+    setVisibleCount(INITIAL_VISIBLE_COUNT);
+  };
+
   const handleImageClick = (image) => {
     setSelectedImage(image);
-    setCurrentImageIndex(galleryImages.findIndex((img) => img.id === image.id));
+    setCurrentImageIndex(filteredImages.findIndex((img) => img.id === image.id));
   };
 
   const closeModal = () => {
@@ -93,16 +343,16 @@ const Gallery = () => {
   };
 
   const nextImage = () => {
-    const nextIndex = (currentImageIndex + 1) % galleryImages.length;
+    const nextIndex = (currentImageIndex + 1) % filteredImages.length;
     setCurrentImageIndex(nextIndex);
-    setSelectedImage(galleryImages[nextIndex]);
+    setSelectedImage(filteredImages[nextIndex]);
   };
 
   const prevImage = () => {
     const prevIndex =
-      (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+      (currentImageIndex - 1 + filteredImages.length) % filteredImages.length;
     setCurrentImageIndex(prevIndex);
-    setSelectedImage(galleryImages[prevIndex]);
+    setSelectedImage(filteredImages[prevIndex]);
   };
 
   // const formatDate = (dateString) => {
@@ -156,7 +406,7 @@ const Gallery = () => {
               {filters.map((filter) => (
                 <button
                   key={filter.key}
-                  onClick={() => setActiveFilter(filter.key)}
+                  onClick={() => handleFilterChange(filter.key)}
                   className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 flex items-center gap-2 ${
                     activeFilter === filter.key
                       ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg transform scale-105"
@@ -173,7 +423,7 @@ const Gallery = () => {
           {/* Gallery Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             <AnimatePresence>
-              {filteredImages.map((image) => (
+              {visibleImages.map((image) => (
                 <motion.div
                   key={image.id}
                   layout
@@ -188,6 +438,7 @@ const Gallery = () => {
                     <img
                       src={image.src}
                       alt={image.title}
+                      loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
                     />
                   </div>
@@ -205,6 +456,28 @@ const Gallery = () => {
               ))}
             </AnimatePresence>
           </div>
+
+          {/* View More / Show Less Controls */}
+          {filteredImages.length > INITIAL_VISIBLE_COUNT && (
+            <div className="text-center mt-10 flex justify-center gap-4">
+              {visibleCount < filteredImages.length && (
+                <button
+                  onClick={() => setVisibleCount((prev) => prev + 12)}
+                  className="px-8 py-3 rounded-full bg-white text-indigo-600 border border-indigo-200 font-medium transition-all duration-300 hover:bg-indigo-500 hover:text-white hover:border-indigo-300 hover:-translate-y-1 hover:shadow-md"
+                >
+                  View More
+                </button>
+              )}
+              {visibleCount > INITIAL_VISIBLE_COUNT && (
+                <button
+                  onClick={() => setVisibleCount(INITIAL_VISIBLE_COUNT)}
+                  className="px-8 py-3 rounded-full bg-white text-gray-700 border border-gray-300 font-medium transition-all duration-300 hover:bg-gray-800 hover:text-white hover:border-gray-800 hover:-translate-y-1 hover:shadow-md"
+                >
+                  Show Less
+                </button>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Upcoming Events Section */}

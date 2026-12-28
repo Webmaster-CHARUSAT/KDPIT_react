@@ -9,7 +9,7 @@ const Hero = () => {
     {
       id: 1,
       image: "/images/extra/1.jpg",
-      title: "Welcome to Information Technology Department",
+      title: "Welcome to Smt. Kundanben Dinsha Patel Department of Information Technology",
       subtitle: "Shaping the future through technology and innovation",
       btnText: "Explore Programs",
       btnLink: "#about"
@@ -76,7 +76,7 @@ const Hero = () => {
       title: "Alumni Success Stories",
       subtitle: "Our graduates excel in leading organizations worldwide",
       btnText: "Alumni Network",
-      btnLink: "#alumni"
+      btnLink: "https://alumni.charusat.ac.in/"
     },
     {
       id: 10,
@@ -153,6 +153,8 @@ const Hero = () => {
                   </p>
                   <a 
                     href={slide.btnLink}
+                    target={slide.btnLink.startsWith('http') ? '_blank' : undefined}
+                    rel={slide.btnLink.startsWith('http') ? 'noopener noreferrer' : undefined}
                     className="inline-block px-8 py-3 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-medium text-base transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-indigo-500/30"
                   >
                     {slide.btnText}

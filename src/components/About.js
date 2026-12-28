@@ -376,9 +376,11 @@ const About = () => {
             {/* Department Header */}
             <div>
               <h3 className="text-2xl xl:text-3xl font-bold mb-4">
-                <span className="text-slate-800">Department of </span>
+                <span className="text-slate-800">
+                  Smt. Kundanben Dinsha Patel{" "}
+                </span>
                 <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-                  Information Technology
+                  Department of Information Technology
                 </span>
               </h3>
               <div className="text-slate-600 space-y-3 leading-relaxed">

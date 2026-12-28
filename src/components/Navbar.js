@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { ChevronDown, ChevronRight, Menu, X, Search } from "lucide-react";
+import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 // ----- Menu Structure -----
@@ -128,48 +128,13 @@ const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hoverPath, setHoverPath] = useState([]);
   const [openMobileMenus, setOpenMobileMenus] = useState({});
-  const [searchQuery, setSearchQuery] = useState("");
-  const [showSearch, setShowSearch] = useState(false);
-  const searchRef = useRef(null);
   const hoverTimeout = useRef(null);
-
-  // Flatten menu for search
-  const flattenMenuForSearch = (menu, path = []) => {
-    let items = [];
-    Object.entries(menu).forEach(([key, item]) => {
-      items.push({ ...item, fullPath: [...path, key] });
-      if (item.submenu) {
-        items = [
-          ...items,
-          ...flattenMenuForSearch(item.submenu, [...path, key]),
-        ];
-      }
-    });
-    return items;
-  };
-  const allMenuItems = flattenMenuForSearch(menuStructure);
-  const searchResults = allMenuItems.filter(
-    (item) =>
-      !item.disabled &&
-      item.label.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
 
   // Scroll effect
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Close search on outside click
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (searchRef.current && !searchRef.current.contains(e.target)) {
-        setShowSearch(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   // Opens the e-magazine in a popup window sized to the full screen.
@@ -193,7 +158,6 @@ const Navbar = () => {
   // Navigation
   const handleNavigation = (path, external = false) => {
     setMobileMenuOpen(false);
-    setShowSearch(false);
     setHoverPath([]);
     if (!path || path === "#") {
       return;
@@ -424,48 +388,6 @@ const Navbar = () => {
                   )}
                 </div>
               ))}
-
-              {/* Desktop Search */}
-              <div className="relative ml-6" ref={searchRef}>
-                <div
-                  className={`flex items-center rounded-full px-4 py-2 transition-all duration-200 ${
-                    scrolled
-                      ? "bg-gray-200 text-gray-700"
-                      : "bg-white/20 text-white backdrop-blur-sm"
-                  }`}
-                >
-                  <Search className="w-4 h-4 mr-3 opacity-70" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search..."
-                    className="bg-transparent focus:outline-none text-sm w-48 placeholder-current placeholder-opacity-70"
-                    onFocus={() => setShowSearch(true)}
-                  />
-                </div>
-                {showSearch && searchQuery && searchResults.length > 0 && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="absolute top-12 left-0 right-0 bg-white shadow-xl rounded-lg border border-gray-100 overflow-y-auto z-50 max-h-64"
-                  >
-                    {searchResults.map((item, index) => (
-                      <button
-                        key={index}
-                        onClick={() =>
-                          handleNavigation(item.path, item.external)
-                        }
-                        className="w-full text-left px-4 py-3 hover:bg-gray-50 text-gray-700 hover:text-indigo-600 transition-colors border-b border-gray-50 last:border-b-0"
-                      >
-                        <span className="text-sm font-medium">
-                          {item.label}
-                        </span>
-                      </button>
-                    ))}
-                  </motion.div>
-                )}
-              </div>
             </div>
 
             {/* Mobile Menu Button */}
@@ -497,38 +419,6 @@ const Navbar = () => {
               className="lg:hidden bg-white shadow-xl border-t border-gray-100 overflow-hidden"
             >
               <div className="max-h-[80vh] overflow-y-auto">
-                {/* Mobile Search */}
-                <div className="p-4 border-b border-gray-100">
-                  <div className="flex items-center bg-gray-100 rounded-full px-4 py-3">
-                    <Search className="w-4 h-4 mr-3 text-gray-500" />
-                    <input
-                      type="text"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Search..."
-                      className="bg-transparent focus:outline-none text-sm w-full text-gray-700 placeholder-gray-500"
-                      onFocus={() => setShowSearch(true)}
-                    />
-                  </div>
-                  {showSearch && searchQuery && searchResults.length > 0 && (
-                    <div className="mt-2 bg-white border border-gray-200 rounded-lg shadow-md overflow-y-auto max-h-64">
-                      {searchResults.map((item, index) => (
-                        <button
-                          key={index}
-                          onClick={() =>
-                            handleNavigation(item.path, item.external)
-                          }
-                          className="w-full text-left px-4 py-3 hover:bg-gray-50 text-gray-700 hover:text-indigo-600 transition-colors border-b border-gray-100 last:border-b-0"
-                        >
-                          <span className="text-sm font-medium">
-                            {item.label}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
                 {/* Mobile Menu Items */}
                 <div className="py-2">
                   {Object.entries(menuStructure).map(([key, item]) => (
