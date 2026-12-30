@@ -115,15 +115,15 @@ const DriveContentViewer = () => {
   return (
     <section className="bg-[#0056b3] text-white pt-14">
       {/* Header */}
-      <div className="bg-[#0056b3] text-white py-6 px-10 flex justify-center items-center shadow-md relative">
-        <h2 className="text-4xl font-bold text-center tracking-wider uppercase">
+      <div className="bg-[#0056b3] text-white py-5 sm:py-6 px-4 sm:px-10 flex justify-center items-center shadow-md relative">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center tracking-wider uppercase break-words">
           {getHeadingFromURL()}
         </h2>
       </div>
       
       {/* Main content area */}
-      <div className="flex-1 p-6 md:p-10 overflow-y-auto bg-[#e1e1e1] rounded-t-3xl shadow-[0_-4px_16px_rgba(0,0,0,0.1)]">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 mt-5">
+      <div className="flex-1 p-4 sm:p-6 md:p-10 overflow-y-auto bg-[#e1e1e1] rounded-t-3xl shadow-[0_-4px_16px_rgba(0,0,0,0.1)]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 mt-3 sm:mt-5">
           {loading ? (
             <div className="col-span-full text-center text-gray-700 text-xl">
               Loading files...
@@ -140,7 +140,7 @@ const DriveContentViewer = () => {
             files.map((file) => (
               <div
                 key={file.id}
-                className="h-48 w-full bg-white text-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-xl flex flex-col items-center justify-between transition-all duration-300 hover:-translate-y-2.5 cursor-pointer"
+                className="min-h-[12rem] w-full bg-white text-gray-800 rounded-2xl p-5 sm:p-6 shadow-lg hover:shadow-xl flex flex-col items-center justify-center transition-all duration-300 hover:-translate-y-2.5 cursor-pointer"
               >
                 {file.mimeType === "application/vnd.google-apps.folder" ? (
                   <button

@@ -9,7 +9,7 @@ const Hero = () => {
     {
       id: 1,
       image: "/images/extra/1.jpg",
-      title: "Welcome to Smt. Kundanben Dinsha Patel Department of Information Technology",
+      title: "Welcome to KD Patel Department of Information and Technology",
       subtitle: "Shaping the future through technology and innovation",
       btnText: "Explore Programs",
       btnLink: "#about"
@@ -119,7 +119,7 @@ const Hero = () => {
   };
 
   return (
-    <section id="home" className="relative h-screen min-h-[600px] w-full overflow-hidden">
+    <section id="home" className="relative h-[85vh] sm:h-screen min-h-[520px] sm:min-h-[600px] w-full overflow-hidden">
       {/* Slides */}
       <div className="h-full w-full">
         {slides.map((slide, index) => (
@@ -138,24 +138,24 @@ const Hero = () => {
             
             {/* Caption Content */}
             <div className="absolute inset-0 flex items-center z-20">
-              <div className="container mx-auto px-4 md:px-8">
+              <div className="container mx-auto px-14 sm:px-16 md:px-20">
                 <motion.div 
-                  className="max-w-xl md:max-w-2xl text-white"
+                  className="max-w-xl md:max-w-2xl text-white pb-8 sm:pb-0"
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: index === currentSlide ? 1 : 0, y: index === currentSlide ? 0 : 30 }}
                   transition={{ duration: 0.8, delay: 0.2 }}
                 >
-                  <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
+                  <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 leading-tight">
                     {slide.title}
                   </h1>
-                  <p className="text-lg md:text-xl text-gray-100 mb-8">
+                  <p className="text-sm sm:text-base md:text-lg text-gray-100 mb-6 sm:mb-8">
                     {slide.subtitle}
                   </p>
                   <a 
                     href={slide.btnLink}
                     target={slide.btnLink.startsWith('http') ? '_blank' : undefined}
                     rel={slide.btnLink.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="inline-block px-8 py-3 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-medium text-base transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-indigo-500/30"
+                    className="inline-block px-6 py-2.5 sm:px-8 sm:py-3 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-medium text-sm sm:text-base transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-indigo-500/30"
                   >
                     {slide.btnText}
                   </a>
@@ -169,30 +169,30 @@ const Hero = () => {
       {/* Navigation Arrows */}
       <button 
         onClick={goToPrevSlide}
-        className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-30 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-all duration-300 backdrop-blur-sm"
+        className="absolute left-2 sm:left-4 md:left-8 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-all duration-300 backdrop-blur-sm"
         aria-label="Previous slide"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 md:h-6 md:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
         </svg>
       </button>
       <button 
         onClick={goToNextSlide}
-        className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-30 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-all duration-300 backdrop-blur-sm"
+        className="absolute right-2 sm:right-4 md:right-8 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-all duration-300 backdrop-blur-sm"
         aria-label="Next slide"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 md:h-6 md:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
         </svg>
       </button>
       
       {/* Indicators */}
-      <div className="absolute bottom-8 left-0 right-0 z-30 flex justify-center space-x-3">
+      <div className="absolute bottom-8 sm:bottom-10 md:bottom-12 left-0 right-0 z-30 flex justify-center space-x-2 sm:space-x-3">
         {slides.map((_, index) => (
           <button
             key={index}
             onClick={() => goToSlide(index)}
-            className={`w-3 h-3 rounded-full transition-all duration-300 ${
+            className={`w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full transition-all duration-300 ${
               index === currentSlide 
                 ? 'bg-white scale-125' 
                 : 'bg-transparent border border-white hover:bg-white/50'
@@ -203,7 +203,7 @@ const Hero = () => {
       </div>
       
       {/* Bottom Wave Shape */}
-      <div className="absolute -bottom-20 left-0 w-full z-20 line-height-0">
+      <div className="pointer-events-none absolute -bottom-1 sm:-bottom-8 lg:-bottom-20 left-0 w-full z-20 line-height-0">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" className="w-full">
           <path fill="#ffffff" fillOpacity="1" d="M0,128L48,149.3C96,171,192,213,288,224C384,235,480,213,576,181.3C672,149,768,107,864,96C960,85,1056,107,1152,122.7C1248,139,1344,149,1392,154.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
         </svg>

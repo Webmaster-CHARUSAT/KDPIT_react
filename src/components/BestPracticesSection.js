@@ -297,19 +297,19 @@ const BestPracticesSection = () => {
   };
 
   return (
-    <section className="bg-white/70 py-20 px-4">
+    <section className="bg-white/70 py-14 md:py-20 px-4">
       <div className="container mx-auto">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-800">Our Best Practices</h2>
-          <p className="text-xl text-gray-500 mt-4 max-w-2xl mx-auto">
+        <div className="text-center mb-10 md:mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-800">Our Best Practices</h2>
+          <p className="text-base sm:text-lg md:text-xl text-gray-500 mt-3 md:mt-4 max-w-2xl mx-auto">
             Our commitment to excellence through innovative educational approaches.
           </p>
         </div>
 
         {/* Practices Grid */}
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8"
+          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -318,7 +318,7 @@ const BestPracticesSection = () => {
           {bestPractices.map((practice) => (
             <motion.div
               key={practice.id}
-              className="bg-white p-6 rounded-3xl shadow-lg border border-gray-200 cursor-pointer h-full flex flex-col justify-start text-center transition-colors duration-300"
+              className="bg-white p-4 rounded-2xl shadow-md border border-gray-200 cursor-default flex flex-col justify-start text-center transition-colors duration-300"
               variants={itemVariants}
               whileHover={{ 
                 y: -5,
@@ -327,19 +327,19 @@ const BestPracticesSection = () => {
               }}
             >
               <div className="flex flex-col items-center">
-                <div className="w-20 h-20 rounded-2xl flex items-center justify-center mb-4 transition-colors duration-300"
+                <div className="w-14 h-14 rounded-xl flex items-center justify-center mb-3 transition-colors duration-300"
                   style={{
                     backgroundColor: practice.color,
                     boxShadow: `0 4px 6px rgba(0,0,0,0.1)`
                   }}
                 >
-                  <FontAwesomeIcon icon={practice.icon} className="text-white text-4xl" />
+                  <FontAwesomeIcon icon={practice.icon} className="text-white text-2xl" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-800 leading-tight mb-2">
+                <h3 className="text-base sm:text-lg font-bold text-gray-800 leading-snug mb-1.5">
                   {practice.title}
                 </h3>
               </div>
-              <p className="text-gray-600 mb-4 flex-grow">{practice.description}</p>
+              <p className="text-sm text-gray-600 leading-relaxed m-0">{practice.description}</p>
               
               {/* <ul className="list-disc list-inside text-gray-500 text-sm space-y-1 mt-auto text-left">
                 <li className="font-medium text-gray-700">{practice.bullets[0]}</li>

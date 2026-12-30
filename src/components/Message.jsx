@@ -166,24 +166,24 @@ const MessageSection = () => {
           {/* Dean's Message */}
           <div 
             id="dean-message"
-            className={`bg-black/10 backdrop-blur-md rounded-2xl p-6 md:p-8 shadow-xl border border-white/20 transition-all duration-800 ease-out ${
+            className={`bg-black/10 backdrop-blur-md rounded-2xl p-5 sm:p-6 md:p-8 shadow-xl border border-white/20 transition-all duration-800 ease-out ${
               isVisible1 
                 ? 'opacity-100 transform translate-y-0' 
                 : 'opacity-0 transform translate-y-12'
             }`}
           >
-            <div className="flex flex-col md:flex-row gap-8 items-center">
-              <div className="md:w-3/4">
-                <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 flex items-center">
+            <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-center">
+              <div className="w-full md:w-3/4">
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-4 md:mb-6 flex items-center">
                   Message from Dean's Desk
                 </h2>
-                <div className="text-white/90 space-y-4">
+                <div className="text-white/90 text-sm sm:text-base space-y-4 leading-relaxed">
                   <p>Welcome to CSPIT, CHARUSAT! As Dean, I'm thrilled to lead our community of scholars, learners, and innovators. Together, let's embrace excellence, diversity, and collaboration. Students, seize every opportunity to grow and make a difference. Faculty, your dedication shapes futures. Staff, your efforts keep our institute thriving. Let's foster an inclusive environment where every voice matters. As we embark on this journey, let's uphold the values of integrity and empathy. I'm excited to witness our collective achievements.</p>
                   <p className="font-semibold mt-4">Dr. Vijaykumar Chaudhary<br/>Dean, FTE</p>
                 </div>
               </div>
-              <div className="md:w-1/4 flex justify-center">
-                <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-white/50 shadow-xl">
+              <div className="w-full md:w-1/4 flex justify-center">
+                <div className="w-36 h-36 sm:w-44 sm:h-44 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-white/50 shadow-xl">
                   <img 
                     src="/images/message/dean.webp" 
                     alt="Dean" 
@@ -200,24 +200,24 @@ const MessageSection = () => {
           {/* Principal's Message */}
           <div 
             id="principal-message"
-            className={`bg-black/10 backdrop-blur-md rounded-2xl p-6 md:p-8 shadow-xl border border-white/20 transition-all duration-800 ease-out ${
+            className={`bg-black/10 backdrop-blur-md rounded-2xl p-5 sm:p-6 md:p-8 shadow-xl border border-white/20 transition-all duration-800 ease-out ${
               isVisible2 
                 ? 'opacity-100 transform translate-y-0' 
                 : 'opacity-0 transform translate-y-12'
             }`}
           >
-            <div className="flex flex-col md:flex-row gap-8 items-center">
-              <div className="md:order-2 md:w-3/4">
-                <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 flex items-center">
+            <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-center">
+              <div className="w-full md:order-2 md:w-3/4">
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-4 md:mb-6 flex items-center">
                   Message from Principal's Desk
                 </h2>
-                <div className="text-white/90 space-y-4">
+                <div className="text-white/90 text-sm sm:text-base space-y-4 leading-relaxed">
                   <p>Welcome to CSPIT, where we foster excellence and innovation in engineering education. To our students: Embrace opportunities, challenge yourself, and cultivate a passion for lifelong learning. Faculty: Your dedication molds future leaders; continue to inspire and innovate. Staff: Your commitment ensures our success; thank you for your invaluable contributions. Together, let's uphold integrity, excellence, and inclusivity. As Principal, I'm excited about the journey ahead. Let's collaborate, learn, and grow as we shape the future of engineering together.</p>
                   <p className="font-semibold mt-4">Dr. Trushit Upadhyaya<br/>Principal, CSPIT</p>
                 </div>
               </div>
-              <div className="md:order-1 md:w-1/4 flex justify-center">
-                <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-white/50 shadow-xl">
+              <div className="w-full md:order-1 md:w-1/4 flex justify-center">
+                <div className="w-36 h-36 sm:w-44 sm:h-44 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-white/50 shadow-xl">
                   <img 
                     src="/images/message/principal.png" 
                     alt="Principal" 

@@ -102,20 +102,20 @@ const formatNumber = (value) =>
     : value.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
 
 const PlacementDetails = () => (
-  <section id="placement-details" className="bg-slate-50 py-20">
-    <div className="container mx-auto px-6">
-      <div className="text-center mb-12">
-        <h2 className="text-4xl font-extrabold text-gray-900 mb-3">
+  <section id="placement-details" className="bg-slate-50 py-14 md:py-20">
+    <div className="container mx-auto px-4 sm:px-6">
+      <div className="text-center mb-10 md:mb-12">
+        <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-3">
           Placement Details
         </h2>
-        <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+        <p className="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto">
           Placement performance and package details across the last eight academic
           years
         </p>
         <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto mt-4 rounded-full" />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-10 md:mb-12">
         {[
           ["123", "Interested Students", "2025-26"],
           ["83%", "Placement Offers", "2025-26"],
@@ -124,21 +124,24 @@ const PlacementDetails = () => (
         ].map(([value, label, year]) => (
           <div
             key={label}
-            className="bg-white rounded-2xl shadow-md p-6 text-center"
+            className="bg-white rounded-2xl shadow-md p-4 sm:p-6 text-center"
           >
-            <div className="text-3xl font-bold text-indigo-600">{value}</div>
-            <div className="text-gray-800 font-semibold mt-2">{label}</div>
-            <div className="text-sm text-gray-500 mt-1">{year}</div>
+            <div className="text-2xl sm:text-3xl font-bold text-indigo-600">{value}</div>
+            <div className="text-sm sm:text-base text-gray-800 font-semibold mt-1 sm:mt-2">{label}</div>
+            <div className="text-xs sm:text-sm text-gray-500 mt-1">{year}</div>
           </div>
         ))}
       </div>
 
-      <div className="bg-white rounded-2xl shadow-md overflow-hidden mb-12">
-        <div className="px-6 py-5 border-b border-gray-100">
-          <h3 className="text-2xl font-bold text-gray-900">
+      <div className="bg-white rounded-2xl shadow-md overflow-hidden mb-10 md:mb-12">
+        <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-gray-100">
+          <h3 className="text-xl sm:text-2xl font-bold text-gray-900">
             Year-wise Placement Summary
           </h3>
         </div>
+        <p className="md:hidden px-4 py-2 text-xs text-indigo-600 bg-indigo-50/70 border-b border-indigo-100 mb-0">
+          Swipe horizontally to view all columns →
+        </p>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[980px] text-sm text-left">
             <thead className="bg-indigo-50 text-indigo-900">
@@ -179,26 +182,26 @@ const PlacementDetails = () => (
         </p>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-md p-6 md:p-8">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-8">
+      <div className="bg-white rounded-2xl shadow-md p-4 sm:p-6 md:p-8">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-6 md:mb-8">
           <div>
-            <h3 className="text-2xl font-bold text-gray-900">
+            <h3 className="text-xl sm:text-2xl font-bold text-gray-900">
               Package Trend: Last Five Years
             </h3>
-            <p className="text-gray-600 mt-1">Highest package in LPA</p>
+            <p className="text-sm sm:text-base text-gray-600 mt-1">Highest package in LPA</p>
           </div>
         </div>
 
-        <div className="space-y-5">
+        <div className="space-y-4 sm:space-y-5">
           {chartData.map((item) => (
             <div
               key={item.year}
-              className="grid grid-cols-[80px_1fr_70px] items-center gap-3"
+              className="grid grid-cols-[68px_1fr_62px] sm:grid-cols-[80px_1fr_70px] items-center gap-2 sm:gap-3"
             >
-              <span className="text-sm font-semibold text-gray-700">
+              <span className="text-xs sm:text-sm font-semibold text-gray-700">
                 {yearLabel(item.year)}
               </span>
-              <div className="h-8 bg-gray-100 rounded-full overflow-hidden">
+              <div className="h-6 sm:h-8 bg-gray-100 rounded-full overflow-hidden">
                 <div
                   className="h-full rounded-full bg-gradient-to-r from-blue-600 to-purple-600"
                   style={{ width: `${(item.maximum / highestPackage) * 100}%` }}

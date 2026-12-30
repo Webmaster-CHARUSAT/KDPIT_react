@@ -36,7 +36,7 @@ function App() {
 
   return (
     <Router>
-      <div className="App">
+      <div className="App overflow-x-hidden">
         <NavBar />
         <Routes>
           {/* Home Page Route */}

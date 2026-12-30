@@ -385,25 +385,25 @@ const Testimonials = () => {
     <section
       id="testimonials"
       ref={sectionRef}
-      className="relative bg-gray-50 py-20 "
+      className="relative bg-gray-50 py-14 md:py-20"
     >
       <div className="container mx-auto px-4">
         {/* Heading */}
-        <div className="text-center mb-0">
+        <div className="text-center mb-8 md:mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
             Testimonials
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 mx-auto mb-6 rounded-full"></div>
-          <p className="text-gray-600 max-w-2xl mx-auto">
+          <p className="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto">
             What our students and alumni say about us
           </p>
         </div>
 
         {/* Container */}
-        <div className="max-w-[1000px] mx-auto  relative">
-          {/* Left Arrow */}
+        <div className="max-w-[1000px] mx-auto relative md:px-14 lg:px-0">
+          {/* Left Arrow (Desktop/Tablet) */}
           <button
-            className="w-[50px] h-[50px] rounded-full  shadow-md flex items-center justify-center text-indigo-500 hover:bg-indigo-600 hover:text-white hover:scale-110 transition-all duration-300 absolute top-1/2 -translate-y-1/2 z-10 lg:-left-[25px] left-0"
+            className="hidden md:flex w-[46px] h-[46px] lg:w-[50px] lg:h-[50px] bg-white rounded-full shadow-md items-center justify-center text-indigo-500 hover:bg-indigo-600 hover:text-white hover:scale-110 transition-all duration-300 absolute top-1/2 -translate-y-1/2 z-10 left-0 lg:-left-[25px]"
             onClick={prevTestimonial}
             aria-label="Previous testimonial"
           >
@@ -411,12 +411,12 @@ const Testimonials = () => {
           </button>
 
           {/* Testimonial */}
-          <div className="min-h-[380px] flex items-center justify-center">
+          <div className="min-h-[320px] sm:min-h-[380px] flex items-center justify-center">
             <AnimatePresence mode="wait">
               {isVideo ? (
                 <motion.div
                   key={`video-${activeIndex}`}
-                  className="bg-white p-6 rounded-[20px] shadow-lg overflow-hidden w-full"
+                  className="bg-white p-4 sm:p-6 rounded-[20px] shadow-lg overflow-hidden w-full"
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
@@ -424,7 +424,7 @@ const Testimonials = () => {
                 >
                   <div className="flex flex-col md:flex-row gap-6 items-center">
                     {/* Video */}
-                    <div className="md:w-7/12">
+                    <div className="w-full md:w-7/12">
                       <div className="relative aspect-video w-full rounded-lg overflow-hidden shadow-md group">
                         <video
                           ref={videoRef}
@@ -446,11 +446,12 @@ const Testimonials = () => {
                           <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
                             <button
                               onClick={handlePlayVideo}
-                              className="w-20 h-20 rounded-full bg-indigo-600 text-white flex items-center justify-center hover:scale-110 transition-all"
+                              className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-indigo-600 text-white flex items-center justify-center hover:scale-110 transition-all"
+                              aria-label="Play video testimonial"
                             >
                               <FontAwesomeIcon
                                 icon={faPlay}
-                                className="text-2xl ml-1"
+                                className="text-xl sm:text-2xl ml-1"
                               />
                             </button>
                           </div>
@@ -458,11 +459,12 @@ const Testimonials = () => {
                           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all">
                             <button
                               onClick={handlePauseVideo}
-                              className="w-20 h-20 rounded-full bg-black/70 text-white flex items-center justify-center hover:scale-110 transition-all"
+                              className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-black/70 text-white flex items-center justify-center hover:scale-110 transition-all"
+                              aria-label="Pause video testimonial"
                             >
                               <FontAwesomeIcon
                                 icon={faPause}
-                                className="text-2xl"
+                                className="text-xl sm:text-2xl"
                               />
                             </button>
                           </div>
@@ -471,9 +473,9 @@ const Testimonials = () => {
                     </div>
 
                     {/* Info */}
-                    <div className="md:w-5/12">
-                      <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-6 rounded-lg border-l-4 border-indigo-500">
-                        <h4 className="text-xl font-semibold text-gray-800 mb-2">
+                    <div className="w-full md:w-5/12">
+                      <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-5 sm:p-6 rounded-lg border-l-4 border-indigo-500">
+                        <h4 className="text-lg sm:text-xl font-semibold text-gray-800 mb-2">
                           {currentTestimonial.name}
                         </h4>
                         <p className="text-indigo-600 font-medium mb-2">
@@ -493,15 +495,15 @@ const Testimonials = () => {
               ) : (
                 <motion.div
                   key={`text-${activeIndex}`}
-                  className="flex flex-col lg:flex-row items-center"
+                  className="flex flex-col lg:flex-row items-center w-full"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.3 }}
                 >
                   {/* Image */}
-                  <div className="lg:w-5/12 mb-8 lg:mb-0">
-                    <div className="relative w-[250px] h-[250px] md:w-[300px] md:h-[300px] mx-auto rounded-[20px] overflow-hidden shadow-lg">
+                  <div className="w-full lg:w-5/12 mb-6 lg:mb-0">
+                    <div className="relative w-[200px] h-[200px] sm:w-[250px] sm:h-[250px] md:w-[300px] md:h-[300px] mx-auto rounded-[20px] overflow-hidden shadow-lg">
                       <img
                         src={currentTestimonial.image}
                         alt={currentTestimonial.name}
@@ -511,28 +513,28 @@ const Testimonials = () => {
                   </div>
 
                   {/* Text */}
-                  <div className="lg:w-7/12">
-                    <div className="bg-white p-6 md:p-10 rounded-[20px] shadow-md relative min-h-[250px]">
-                      <div className="absolute top-5 left-5 text-5xl text-indigo-600 opacity-30">
+                  <div className="w-full lg:w-7/12">
+                    <div className="bg-white p-5 sm:p-6 md:p-10 rounded-[20px] shadow-md relative min-h-[220px] sm:min-h-[250px]">
+                      <div className="absolute top-4 left-4 sm:top-5 sm:left-5 text-3xl sm:text-5xl text-indigo-600 opacity-30">
                         <FontAwesomeIcon icon={faQuoteLeft} />
                       </div>
-                      <p className="text-gray-600 text-base md:text-lg leading-relaxed pl-8">
+                      <p className="text-gray-600 text-sm sm:text-base md:text-lg leading-relaxed pt-8 sm:pt-0 sm:pl-8">
                         {getClampedText(currentTestimonial.content)}
                       </p>
                       {currentTestimonial.content.split(" ").length >
                         MAX_WORDS && (
                         <button
-                          className="text-indigo-600 text-sm font-medium hover:underline ml-8"
+                          className="text-indigo-600 text-sm font-medium hover:underline sm:ml-8"
                           onClick={() => setExpanded((prev) => !prev)}
                         >
                           {expanded ? "Read Less" : "Read More"}
                         </button>
                       )}
                       <div className="mt-4">
-                        <h4 className="text-xl font-semibold text-gray-800">
+                        <h4 className="text-lg sm:text-xl font-semibold text-gray-800">
                           {currentTestimonial.name}
                         </h4>
-                        <p className="text-indigo-600 font-medium">
+                        <p className="text-indigo-600 text-sm sm:text-base font-medium">
                           {currentTestimonial.position}
                         </p>
                       </div>
@@ -543,31 +545,50 @@ const Testimonials = () => {
             </AnimatePresence>
           </div>
 
-          {/* Right Arrow */}
+          {/* Right Arrow (Desktop/Tablet) */}
           <button
-            className="w-[50px] h-[50px] rounded-full shadow-md flex items-center justify-center text-indigo-500 hover:bg-indigo-600 hover:text-white hover:scale-110 transition-all duration-300 absolute top-1/2 -translate-y-1/2 z-10 lg:-right-[25px] right-0"
+            className="hidden md:flex w-[46px] h-[46px] lg:w-[50px] lg:h-[50px] bg-white rounded-full shadow-md items-center justify-center text-indigo-500 hover:bg-indigo-600 hover:text-white hover:scale-110 transition-all duration-300 absolute top-1/2 -translate-y-1/2 z-10 right-0 lg:-right-[25px]"
             onClick={nextTestimonial}
             aria-label="Next testimonial"
           >
             <FontAwesomeIcon icon={faChevronRight} className="text-xl" />
           </button>
 
-          {/* Dots */}
-          <div className="flex justify-center gap-2.5 mt-8 relative z-10">
-            {testimonials.map((t, index) => (
-              <button
-                key={t.id}
-                className={`transition-all duration-300 ${
-                  index === activeIndex
-                    ? "scale-125 bg-indigo-600"
-                    : "bg-gray-400"
-                } w-3 h-3 rounded-full`}
-                onClick={() => {
-                  setExpanded(false);
-                  setActiveIndex(index);
-                }}
-              />
-            ))}
+          {/* Dots & Mobile Navigation */}
+          <div className="flex items-center justify-center gap-3 mt-8 relative z-10">
+            <button
+              className="md:hidden w-9 h-9 bg-white rounded-full shadow flex items-center justify-center text-indigo-600 hover:bg-indigo-600 hover:text-white transition-colors"
+              onClick={prevTestimonial}
+              aria-label="Previous testimonial"
+            >
+              <FontAwesomeIcon icon={faChevronLeft} className="text-sm" />
+            </button>
+
+            <div className="flex flex-wrap justify-center gap-2">
+              {testimonials.map((t, index) => (
+                <button
+                  key={t.id}
+                  className={`transition-all duration-300 ${
+                    index === activeIndex
+                      ? "scale-125 bg-indigo-600"
+                      : "bg-gray-400"
+                  } w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full`}
+                  onClick={() => {
+                    setExpanded(false);
+                    setActiveIndex(index);
+                  }}
+                  aria-label={`Go to testimonial ${index + 1}`}
+                />
+              ))}
+            </div>
+
+            <button
+              className="md:hidden w-9 h-9 bg-white rounded-full shadow flex items-center justify-center text-indigo-600 hover:bg-indigo-600 hover:text-white transition-colors"
+              onClick={nextTestimonial}
+              aria-label="Next testimonial"
+            >
+              <FontAwesomeIcon icon={faChevronRight} className="text-sm" />
+            </button>
           </div>
         </div>
       </div>

@@ -47,7 +47,7 @@ const Footer = () => {
                 <img
                   src="/images/logo.webp"
                   alt="CHARUSAT Logo"
-                  className="h-16"
+                  className="h-12 sm:h-16 w-auto"
                 />
               </div>
 
@@ -266,7 +266,7 @@ const Footer = () => {
       {showScrollTop && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 w-12 h-12 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-lg transition-all duration-300 hover:-translate-y-1 z-50"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 w-10 h-10 sm:w-12 sm:h-12 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-lg transition-all duration-300 hover:-translate-y-1 z-50"
           aria-label="Back to top"
         >
           <FontAwesomeIcon icon={faArrowUp} />

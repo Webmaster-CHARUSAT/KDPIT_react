@@ -13,6 +13,17 @@ import {
 
 const INITIAL_VISIBLE_COUNT = 12;
 
+const sortNewestFirst = (items) =>
+  [...items].sort((a, b) => {
+    if (a.date && b.date) {
+      const dateDiff = new Date(b.date) - new Date(a.date);
+      if (dateDiff !== 0) return dateDiff;
+    } else if (a.date || b.date) {
+      return a.date ? -1 : 1;
+    }
+    return (b.id ?? 0) - (a.id ?? 0);
+  });
+
 const Gallery = () => {
   const [selectedImage, setSelectedImage] = useState(null);
   const [activeFilter, setActiveFilter] = useState("all");
@@ -321,10 +332,12 @@ const Gallery = () => {
     { key: "workshops", label: "Workshops", icon: faClock },
   ];
 
+  const sortedGalleryImages = sortNewestFirst(galleryImages);
+
   const filteredImages =
     activeFilter === "all"
-      ? galleryImages
-      : galleryImages.filter((img) => img.category === activeFilter);
+      ? sortedGalleryImages
+      : sortedGalleryImages.filter((img) => img.category === activeFilter);
 
   const visibleImages = filteredImages.slice(0, visibleCount);
 
@@ -363,14 +376,14 @@ const Gallery = () => {
   return (
     <section
       id="gallery"
-      className="py-20 "
+      className="py-14 md:py-20"
       style={{ backgroundColor: "#e1e1e1" }}
     >
       <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10 md:mb-16">
           <motion.h2
-            className="text-4xl md:text-5xl font-bold text-gray-800 mb-4"
+            className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 mb-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -384,7 +397,7 @@ const Gallery = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
           />
           <motion.p
-            className="text-gray-600 text-lg max-w-2xl mx-auto"
+            className="text-gray-600 text-base sm:text-lg max-w-2xl mx-auto"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.4 }}
@@ -395,9 +408,9 @@ const Gallery = () => {
         </div>
 
         {/* Gallery Section */}
-        <div className="mb-20">
-          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-12">
-            <h3 className="text-3xl font-bold text-gray-800 mb-6 lg:mb-0">
+        <div className="mb-8 md:mb-20">
+          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-8 md:mb-12 gap-4">
+            <h3 className="text-2xl md:text-3xl font-bold text-gray-800">
               Photo Gallery
             </h3>
 
@@ -407,7 +420,7 @@ const Gallery = () => {
                 <button
                   key={filter.key}
                   onClick={() => handleFilterChange(filter.key)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 flex items-center gap-2 ${
+                  className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 flex items-center gap-1.5 sm:gap-2 ${
                     activeFilter === filter.key
                       ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg transform scale-105"
                       : "bg-white text-gray-700 border border-gray-300 hover:border-indigo-400 hover:text-indigo-600 hover:shadow-md"
@@ -421,7 +434,7 @@ const Gallery = () => {
           </div>
 
           {/* Gallery Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
             <AnimatePresence>
               {visibleImages.map((image) => (
                 <motion.div
@@ -442,12 +455,12 @@ const Gallery = () => {
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
                     />
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="absolute bottom-4 left-4 right-4">
-                      <h4 className="text-white font-semibold text-lg">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
+                    <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4">
+                      <h4 className="text-white font-semibold text-base sm:text-lg line-clamp-1">
                         {image.title}
                       </h4>
-                      <p className="text-white/80 text-sm capitalize">
+                      <p className="text-white/80 text-xs sm:text-sm capitalize">
                         {image.category}
                       </p>
                     </div>
@@ -459,11 +472,11 @@ const Gallery = () => {
 
           {/* View More / Show Less Controls */}
           {filteredImages.length > INITIAL_VISIBLE_COUNT && (
-            <div className="text-center mt-10 flex justify-center gap-4">
+            <div className="text-center mt-10 flex flex-wrap justify-center gap-3 sm:gap-4">
               {visibleCount < filteredImages.length && (
                 <button
                   onClick={() => setVisibleCount((prev) => prev + 12)}
-                  className="px-8 py-3 rounded-full bg-white text-indigo-600 border border-indigo-200 font-medium transition-all duration-300 hover:bg-indigo-500 hover:text-white hover:border-indigo-300 hover:-translate-y-1 hover:shadow-md"
+                  className="px-6 sm:px-8 py-2.5 sm:py-3 rounded-full bg-white text-indigo-600 border border-indigo-200 text-sm sm:text-base font-medium transition-all duration-300 hover:bg-indigo-500 hover:text-white hover:border-indigo-300 hover:-translate-y-1 hover:shadow-md"
                 >
                   View More
                 </button>
@@ -471,7 +484,7 @@ const Gallery = () => {
               {visibleCount > INITIAL_VISIBLE_COUNT && (
                 <button
                   onClick={() => setVisibleCount(INITIAL_VISIBLE_COUNT)}
-                  className="px-8 py-3 rounded-full bg-white text-gray-700 border border-gray-300 font-medium transition-all duration-300 hover:bg-gray-800 hover:text-white hover:border-gray-800 hover:-translate-y-1 hover:shadow-md"
+                  className="px-6 sm:px-8 py-2.5 sm:py-3 rounded-full bg-white text-gray-700 border border-gray-300 text-sm sm:text-base font-medium transition-all duration-300 hover:bg-gray-800 hover:text-white hover:border-gray-800 hover:-translate-y-1 hover:shadow-md"
                 >
                   Show Less
                 </button>
@@ -560,30 +573,30 @@ const Gallery = () => {
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.8, opacity: 0 }}
-              className="relative max-w-4xl max-h-[90vh] bg-white rounded-lg overflow-hidden"
+              className="relative w-full max-w-4xl max-h-[90vh] bg-white rounded-lg overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Close Button */}
               <button
                 onClick={closeModal}
-                className="absolute top-4 right-4 z-10 bg-white/90 hover:bg-white text-gray-800 rounded-full p-2 transition-all duration-300"
+                className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 bg-white/90 hover:bg-white text-gray-800 rounded-full p-2 transition-all duration-300"
               >
-                <FontAwesomeIcon icon={faTimes} className="w-5 h-5" />
+                <FontAwesomeIcon icon={faTimes} className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
 
               {/* Navigation Buttons */}
               <button
                 onClick={prevImage}
-                className="absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-gray-800 rounded-full p-3 transition-all duration-300"
+                className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-gray-800 rounded-full p-2 sm:p-3 transition-all duration-300"
               >
-                <FontAwesomeIcon icon={faChevronLeft} className="w-5 h-5" />
+                <FontAwesomeIcon icon={faChevronLeft} className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
 
               <button
                 onClick={nextImage}
-                className="absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-gray-800 rounded-full p-3 transition-all duration-300"
+                className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-gray-800 rounded-full p-2 sm:p-3 transition-all duration-300"
               >
-                <FontAwesomeIcon icon={faChevronRight} className="w-5 h-5" />
+                <FontAwesomeIcon icon={faChevronRight} className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
 
               {/* Image */}
@@ -594,11 +607,11 @@ const Gallery = () => {
               />
 
               {/* Image Info */}
-              <div className="p-6 bg-white/70">
-                <h3 className="text-2xl font-bold text-gray-800 mb-2">
+              <div className="p-4 sm:p-6 bg-white/70">
+                <h3 className="text-lg sm:text-2xl font-bold text-gray-800 mb-1 sm:mb-2">
                   {selectedImage.title}
                 </h3>
-                <p className="text-gray-600 capitalize">
+                <p className="text-sm sm:text-base text-gray-600 capitalize">
                   Category: {selectedImage.category}
                 </p>
               </div>
